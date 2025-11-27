@@ -1,0 +1,12 @@
+# Node modules
+frontend/node_modules/
+backend/node_modules/
+
+# Build React
+frontend/build/
+
+# Env files
+frontend/.env
+backend/.env
+
+*.log
