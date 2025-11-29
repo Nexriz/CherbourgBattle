@@ -1,7 +1,7 @@
 .header-container {
     background-color: #020202;
     padding: 0 15px;
-    height: 70px;
+    height: 60px;
 
     display: flex;
     flex-direction: row;
@@ -44,6 +44,12 @@
     text-decoration: none;
     font-size: 1rem;
     transition: color 0.3s;
+}
+
+.nav-links .active {
+    color: #00ff41;  
+    font-weight: bold;
+    border-bottom: 2px solid #00ff41;
 }
 
 .nav-links a:hover {

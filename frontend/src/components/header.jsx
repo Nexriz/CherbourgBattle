@@ -1,25 +1,24 @@
-import { BrowserRouter as Router, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Link, NavLink } from 'react-router-dom';
 import React from 'react';
 import "../CSS/header.css";
 import logo from '../bateau-navale.png'
 
 export default function Header() {
   return (
-    <div className="header-container">
+    <header className="header-container">
       <div className='marque'>
         <span className='logo'><img src={logo} alt="Logo" /></span>
         <span className='titre'>Cherbourg Battle</span>
       </div>
 
-      <div className='nav-links'>
-        <Link to="/">Accueil</Link>
-        <Link to="/regles">Règles</Link>
-        <Link to="/play">Jouer</Link>
-        <Link to="/statistique">Statistique</Link>
-        <Link to="/history">Historique</Link>
-        <Link to="/propos">À propos</Link>
-      </div>
-
-    </div>
+      <nav className='nav-links'>
+        <NavLink to="/" className={({ isActive}) => isActive ? "active" : ""}>Accueil</NavLink>
+        <NavLink to="/regles" className={({ isActive}) => isActive ? "active" : ""}>Règles</NavLink>
+        <NavLink to="/play" className={({ isActive}) => isActive ? "active" : ""}>Jouer</NavLink>
+        <NavLink to="/statistique" className={({ isActive}) => isActive ? "active" : ""}>Statistique</NavLink>
+        <NavLink to="/history" className={({ isActive}) => isActive ? "active" : ""}>Historique</NavLink>
+        <NavLink to="/propos" className={({ isActive}) => isActive ? "active" : ""}>À propos</NavLink>
+      </nav>
+    </header>
   );
 }
