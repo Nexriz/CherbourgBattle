@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
-import Grid from "./components/Grid";
 import Header from "./components/header";
+import Rule from "./components/Rule";
+import Game from "./components/Game";
+import Home from "./components/Home";
 import "./CSS/App.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
@@ -28,15 +30,16 @@ function App() {
 
   return (
     <div className="App">
+      
       <BrowserRouter>
-        <div className="">
+        <div className="app-container">
           <Header />
           <Routes>
-            <Route path="/" exact>
+            <Route path="/" element={<Home />}>
             </Route>
-            <Route path="/play">
+            <Route path="/play" element={<Game ws={ws} joueurs={joueurs} />}>
             </Route>
-            <Route path="/regles">
+            <Route path="/regles" element={<Rule />}>
             </Route>
             <Route path="/propos">
             </Route>
@@ -47,12 +50,6 @@ function App() {
           </Routes>
         </div>
       </BrowserRouter>
-      <Grid ws={ws} />
-      <ul>
-        {joueurs.map((j) => (
-          <li key={j.id}>{j.pseudo}</li>
-        ))}
-      </ul>
     </div>
   );
 }

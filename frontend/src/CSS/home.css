@@ -1,0 +1,49 @@
+.home-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh; /* Prend presque tout l'écran */
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  color: white;
+}
+
+.main-title {
+  font-size: 4rem;
+  margin-bottom: 10px;
+  color: white;
+  text-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+}
+
+.slogan {
+  color: #00ff41;
+  font-size: 1.5rem;
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+}
+
+.blink {
+  animation: clignote 1s infinite;
+}
+
+@keyframes clignote {
+  50% { opacity: 0; }
+}
+
+.cta-button {
+  text-decoration: none;
+  border: 2px solid #00ff41;
+  padding: 20px 50px;
+  font-size: 1.5rem;
+  color: #00ff41;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  background: rgba(0, 20, 0, 0.8);
+}
+
+.cta-button:hover {
+  background-color: #00ff41;
+  color: black;
+  box-shadow: 0 0 30px #00ff41;
+  cursor: pointer;
+}

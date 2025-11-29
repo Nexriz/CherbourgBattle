@@ -1,5 +1,4 @@
-import { BrowserRouter as Router, Route, Link, NavLink } from 'react-router-dom';
-import React from 'react';
+import { NavLink } from 'react-router-dom';
 import "../CSS/header.css";
 import logo from '../bateau-navale.png'
 
