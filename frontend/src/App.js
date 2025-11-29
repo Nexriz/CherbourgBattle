@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
 import Grid from "./components/Grid";
+import Header from "./components/header";
+import "./CSS/App.css";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 function App() {
   const [ws, setWs] = useState(null);
@@ -24,10 +27,27 @@ function App() {
   }, []);
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Bataille Navale</h1>
+    <div className="App">
+      <BrowserRouter>
+        <div className="">
+          <Header />
+          <Routes>
+            <Route path="/" exact>
+            </Route>
+            <Route path="/play">
+            </Route>
+            <Route path="/regles">
+            </Route>
+            <Route path="/propos">
+            </Route>
+            <Route path="/history">
+            </Route>
+            <Route path="/statistique">
+            </Route>  
+          </Routes>
+        </div>
+      </BrowserRouter>
       <Grid ws={ws} />
-      <h2>Joueurs :</h2>
       <ul>
         {joueurs.map((j) => (
           <li key={j.id}>{j.pseudo}</li>
