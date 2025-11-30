@@ -3,6 +3,7 @@ import Header from "./components/header";
 import Rule from "./components/Rule";
 import Game from "./components/Game";
 import Home from "./components/Home";
+import About from "./components/About";
 import "./CSS/App.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
@@ -41,7 +42,7 @@ function App() {
             </Route>
             <Route path="/regles" element={<Rule />}>
             </Route>
-            <Route path="/propos">
+            <Route path="/propos" element={<About />}>
             </Route>
             <Route path="/history">
             </Route>

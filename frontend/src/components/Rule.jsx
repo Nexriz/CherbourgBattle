@@ -8,7 +8,7 @@ export default function Rule() {
                 
                 <div className="header-section">
                     <h1 className="main-title">PROTOCOLE D'ENGAGEMENT</h1>
-                    <div className="subtitle">DOSSIER CLASSIFIÉ :: #ARD-2024-V1</div>
+                    <div className="subtitle">DOSSIER CLASSIFIÉ :: #ARD-2025-V1</div>
                 </div>
 
                 <div className="grid-layout">

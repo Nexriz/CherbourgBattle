@@ -6,6 +6,7 @@ export default function Home(){
         <div className="home-container">
             <div className="card">
                 <h1 className="title">CHERBOURG BATTLE</h1>
+                <div className="divider"></div>
                 <p className="slogan"><span className="blink"></span>Localisez. Visez. Coulez.</p>
                 
                 <Link to="/play" className="button-play">LANCER LA LOCALISATION</Link>
