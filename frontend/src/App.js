@@ -10,6 +10,8 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 function App() {
   const [ws, setWs] = useState(null);
   const [joueurs, setJoueurs] = useState([]);
+  const [selectedCell, setSelectedCell] = useState({ x: 0, y: 0 });
+  const [shots, setShots] = useState([]); // cases tirées
 
   // Connexion WebSocket
   useEffect(() => {
@@ -21,6 +23,19 @@ function App() {
     return () => socket.close();
   }, []);
 
+   // Reception WebSocket
+  useEffect(() => {
+    if (!ws) return;
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      if (data.action === "move") {
+        setSelectedCell({ x: data.x, y: data.y });
+      } else if (data.action === "tir") {
+        setShots((prev) => [...prev, { x: data.x, y: data.y, resultat: data.resultat }]);
+      }
+    };
+  }, [ws]);
+
   // Charger les joueurs via API
   useEffect(() => {
     fetch("http://localhost:3001/api/joueurs")
@@ -31,14 +46,13 @@ function App() {
 
   return (
     <div className="App">
-      
       <BrowserRouter>
         <div className="app-container">
           <Header />
           <Routes>
             <Route path="/" element={<Home />}>
             </Route>
-            <Route path="/play" element={<Game ws={ws} joueurs={joueurs} />}>
+            <Route path="/play" element={<Game shots={shots} cell={selectedCell} />}>
             </Route>
             <Route path="/regles" element={<Rule />}>
             </Route>

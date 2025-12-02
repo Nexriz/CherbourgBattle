@@ -2,25 +2,10 @@ import React, { useState, useEffect } from "react";
 import "../CSS/Grid.css";
 import { generateBoard } from "../utils";
 
-export default function Grid({ ws }) {
+export default function Grid({ shots, selectedCell}) {
   const gridSize = 10;
   const [board, setBoard] = useState(generateBoard());
-  const [selectedCell, setSelectedCell] = useState({ x: -1, y: -1 });
-  const [shots, setShots] = useState([]); // cases tirées
-
-  // Reception WebSocket
-  useEffect(() => {
-    if (!ws) return;
-    ws.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      if (data.action === "move") {
-        setSelectedCell({ x: data.x, y: data.y });
-      } else if (data.action === "tir") {
-        setShots((prev) => [...prev, { x: data.x, y: data.y, resultat: data.resultat }]);
-      }
-    };
-  }, [ws]);
-
+  
   const rows = [];
   for (let y = 0; y < gridSize; y++) {
     const cells = [];
