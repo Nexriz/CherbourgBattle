@@ -47,7 +47,20 @@ export default function Game({ shots, cell}) {
                     <span className="chrono-label">Temps :</span>
                     <span className="chrono-time"> {timer}</span>
                 </div>
-                <Grid shots={shots} selectedCell={cell} className="grid" />
+                {isPlaying && (
+                    <div className="grid-container">
+                        <div className="allies-grid">
+                            <div className="allies-header">Grille Alliée
+                            </div>
+                            <Grid  shots={[]} selectedCell={{x : -1 , y : -1}} className="allies-grid" />
+                        </div>
+                        <div className="ennemy-grid">
+                            <div className="ennemy-header">Grille Adverse
+                            </div>
+                                <Grid shots = {shots} selectedCell={cell} className="ennemy-grid"/>
+                        </div>
+                    </div>
+                    )}
             </div>
             <div className="control-zone">
                 <div className="control-header">Options :</div>
@@ -59,7 +72,6 @@ export default function Game({ shots, cell}) {
                 </div>
                 {mode === "IA" && (
                 <div className="control-difficulty">
-                    Niveau de l'IA :
                     <select className="ia-level" disabled={isPlaying} value={difficulty} onChange={e=> setDifficulty(e.target.value)}>
                         <option>Facile</option>
                         <option>Normal</option>

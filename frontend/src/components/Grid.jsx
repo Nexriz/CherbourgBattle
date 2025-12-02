@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import "../CSS/Grid.css";
 import { generateBoard } from "../utils";
 
