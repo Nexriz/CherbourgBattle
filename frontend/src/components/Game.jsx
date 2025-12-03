@@ -117,7 +117,7 @@ export default function Game({ shots, cell}) {
             setIAShots([]);
             setVictory(false);
             setDefeat(false);
-            console.log("Lancement de la partie")
+            console.log("Lancement de la partie");
 
         } else {
             const confirmEnd = window.confirm("Voulez-vous vraiment arrêter la partie ?");

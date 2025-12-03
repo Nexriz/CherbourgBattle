@@ -4,6 +4,8 @@ import Rule from "./components/Rule";
 import Game from "./components/Game";
 import Home from "./components/Home";
 import About from "./components/About";
+import Statistics from "./components/Statistic";
+import History from "./components/History";
 import "./CSS/App.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
@@ -58,9 +60,9 @@ function App() {
             </Route>
             <Route path="/propos" element={<About />}>
             </Route>
-            <Route path="/history">
+            <Route path="/history" element={<History />}>
             </Route>
-            <Route path="/statistique">
+            <Route path="/statistique" element={<Statistics />}>
             </Route>  
           </Routes>
         </div>
