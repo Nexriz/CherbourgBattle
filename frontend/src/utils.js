@@ -12,7 +12,7 @@ export function generateBoard() {
   ];
 
   const board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
-
+  
   boats.forEach((boat, index) => {
     let placed = false;
     while (!placed) {
@@ -40,6 +40,5 @@ export function generateBoard() {
       }
     }
   });
-
   return board;
 }

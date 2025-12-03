@@ -50,12 +50,8 @@
     gap : 300px;
 }
 
-.grid-header {
-    
-}
-
 .ennemy-header {
-    background-color: rgba(255, 65, 54, 0.2);
+    background-color: #001100;
     color: #ff4136;
     border: 1px solid #ff4136;
     padding: 10px;
@@ -67,7 +63,7 @@
 }
 
 .allies-header {
-    background-color: rgba(29, 121, 226, 0.2);
+    background-color: #001100;
     color: #099bdf;
     border: 1px solid #099bdf;
     padding: 10px;

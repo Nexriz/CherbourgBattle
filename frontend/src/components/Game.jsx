@@ -52,12 +52,12 @@ export default function Game({ shots, cell}) {
                         <div className="allies-grid">
                             <div className="allies-header">Grille Alliée
                             </div>
-                            <Grid  shots={[]} selectedCell={{x : -1 , y : -1}} className="allies-grid" />
+                            <Grid  shots={[]} selectedCell={{x : -1 , y : -1}} shownShips={true} className="allies-grid" />
                         </div>
                         <div className="ennemy-grid">
                             <div className="ennemy-header">Grille Adverse
                             </div>
-                                <Grid shots = {shots} selectedCell={cell} className="ennemy-grid"/>
+                                <Grid shots = {shots} selectedCell={cell} shownShips={false} className="ennemy-grid"/>
                         </div>
                     </div>
                     )}
