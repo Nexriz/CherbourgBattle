@@ -28,6 +28,10 @@
     animation: flash 0.2s;
 }
 
+.cell.ship{
+    border: 2px solid rgba(24, 20, 20, 0.3);
+}
+
 .cell.miss {
     background-color: #1a1a1a;
     color: #555;

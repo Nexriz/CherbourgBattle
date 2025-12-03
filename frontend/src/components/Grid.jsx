@@ -1,11 +1,9 @@
 import { useState } from "react";
 import "../CSS/Grid.css";
-import { generateBoard } from "../utils";
 
-export default function Grid({ shots, selectedCell, shownShips}) {
+export default function Grid({ shots, selectedCell, shownShips, board}) {
   const gridSize = 10;
 
-  const [board, setBoard] =useState(generateBoard());
   const cells = [];
 
   for (let y = 0; y < gridSize; y++) {

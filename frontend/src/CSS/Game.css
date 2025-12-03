@@ -20,6 +20,22 @@
     gap: 50px;
 }
 
+.victory-message{
+    color : #00ff41;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px #00ff41;
+}
+
+.defeat-message{
+    color : red;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px #bd3a12;
+}
+
 .chrono-affichage{
     background-color: black;
     border: 2px solid #004400;
