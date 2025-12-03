@@ -68,7 +68,7 @@
 }
 
 .partie-victory {
-    color: blue;
+    color: rgb(65, 65, 238);
     border: 1px solid #00ff41;
     padding: 2px 5px;
     border-radius: 4px;
@@ -78,7 +78,7 @@
 }
 
 .partie-defeat {
-    color: red;
+    color: rgba(231, 7, 7, 0.795);
     border: 1px solid #00ff41;
     padding: 2px 5px;
     border-radius: 4px;
