@@ -1,48 +1,64 @@
-import React, { useState, useEffect } from "react";
-import "./Grid.css";
-import { generateBoard } from "../utils";
+import { useState } from "react";
+import "../CSS/Grid.css";
 
-export default function Grid({ ws }) {
-  const SIZE = 10;
-  const [board, setBoard] = useState(generateBoard());
-  const [selectedCell, setSelectedCell] = useState({ x: -1, y: -1 });
-  const [shots, setShots] = useState([]); // cases tirées
+export default function Grid({ shots, selectedCell, shownShips, board}) {
+  const gridSize = 10;
 
-  // Reception WebSocket
-  useEffect(() => {
-    if (!ws) return;
-    ws.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      if (data.action === "move") {
-        setSelectedCell({ x: data.x, y: data.y });
-      } else if (data.action === "tir") {
-        setShots((prev) => [...prev, { x: data.x, y: data.y, resultat: data.resultat }]);
-      }
-    };
-  }, [ws]);
+  const cells = [];
 
-  const rows = [];
-  for (let y = 0; y < SIZE; y++) {
-    const cells = [];
-    for (let x = 0; x < SIZE; x++) {
+  for (let y = 0; y < gridSize; y++) {
+    for (let x = 0; x < gridSize; x++) {
+      let icon = "";
+      let shipNotNull = false;
+      let cellClass = "cell";
+      let style = {};
+
       const isSelected = selectedCell.x === x && selectedCell.y === y;
       const shot = shots.find(s => s.x === x && s.y === y);
-      const cellStyle = {
-        backgroundColor: shot ? (shot.resultat === "touche" ? "red" : "lightgray") : board[y][x]?.color || "",
+
+
+      const ship = board[y][x];
+      if(ship !== null){
+        shipNotNull = true;
+      };
+
+      
+      if(shipNotNull && shownShips){
+        cellClass += " ship";
+        if (ship.color !== null){
+          style.backgroundColor = ship.color;
+          style.opacity = 0.8;
+        }
+      }
+
+
+      if(isSelected){
+        cellClass += " selected";
+        icon = <div className="cross">+</div>
+      };
+
+      if(shot){
+        if(shipNotNull){
+          cellClass += " hit";
+          icon = "💥";
+        } else {
+          cellClass += " miss";
+          icon = "❌";
+        };
       };
 
       cells.push(
-        <div key={`${x}-${y}`} className={`cell ${isSelected ? "selected" : ""}`} style={cellStyle}>
-          {x},{y}
+        <div key={`${x}-${y}`} className={cellClass} style={style} >
+            {icon}
         </div>
       );
     }
-    rows.push(
-      <div key={y} className="row">
-        {cells}
-      </div>
-    );
   }
 
-  return <div className="grid">{rows}</div>;
+  return (
+    <div className="grid">
+      {cells}    
+    </div>
+  
+  );
 }

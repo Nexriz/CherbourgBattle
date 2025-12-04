@@ -8,11 +8,11 @@ export function generateBoard() {
     { id: 2, size: 4 },
     { id: 3, size: 3 },
     { id: 4, size: 2 },
-    { id: 5, size: 1 },
+    { id: 5, size: 3 },
   ];
 
   const board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
-
+  
   boats.forEach((boat, index) => {
     let placed = false;
     while (!placed) {
@@ -40,6 +40,5 @@ export function generateBoard() {
       }
     }
   });
-
   return board;
 }

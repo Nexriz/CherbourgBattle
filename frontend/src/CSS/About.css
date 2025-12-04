@@ -1,0 +1,92 @@
+.about-page {
+    background-color: #020202;
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    font-family: 'Courier New', Courier, monospace;
+    position: relative;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        rgba(0, 255, 65, 0.05) 2px
+    );
+}
+
+.about-container {
+    margin: auto;
+}
+
+.card-container {
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px;
+    border: 2px solid #00ff41;
+    padding: 40px;
+    background-color: rgba(0, 15, 0, 0.6);
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.1);
+    position: relative;
+    
+}
+
+.profil-card {
+    grid-column: span 2; 
+    
+    width: 60%; 
+    margin: 0 auto;
+}
+
+.footer-card {
+    grid-column: span 2;
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed #004400;
+    color: #888;
+}
+
+.profil-card, .team-card, .tech-card {
+    background-color: rgba(0, 30, 0, 0.8);
+    border: 1px solid #004400; /* Bordure plus sombre pour les sous-cartes */
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.profil-card:hover, .team-card:hover, .tech-card:hover {
+    transform: translateY(-3px);
+    border-color: #00ff41;
+}
+
+.team-title, .profil-title, .tech-title {
+    color: #00ff41;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #00ff41;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.gitlab-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #00ff41;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+.gitlab-link:hover {
+    text-shadow: 0 0 10px #00ff41;
+    transform: scale(1.05);
+}
+
+.profil-text, .tech-text, .team-text {
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: left;
+}
