@@ -117,6 +117,8 @@ export default function Game({ shots, cell}) {
             setIAShots([]);
             setVictory(false);
             setDefeat(false);
+            setBoard(generateBoard());
+            setEnnemyBoard(generateBoard());
             console.log("Lancement de la partie");
 
         } else {

@@ -1,0 +1,234 @@
+.statistic-page {
+    background-color: #020202;
+    min-height: calc(100vh - 70px);
+    padding: 40px 20px;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    color: white;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        rgba(0, 255, 65, 0.05) 2px
+    );
+}
+
+.stats-container {
+    width: 100%;
+    max-width: 1000px;
+}
+
+.stats-title {
+    color: #00ff41;
+    text-align: center;
+    border-bottom: 2px solid #00ff41;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+}
+
+.elo-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 20, 0, 0.9);
+    border: 1px solid #00ff41;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+.rank-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex : 1;
+}
+
+.rank-icon {
+    font-size: 4rem;
+}
+
+.rank-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.rank-label { 
+    font-size: 1rem; 
+    color: #008f11; 
+    letter-spacing: 2px; 
+}
+.rank-name { 
+    font-size: 2rem; 
+    font-weight: bold; 
+    color: white; 
+    text-transform: uppercase; 
+}
+.rank-elo { 
+    font-size: 1.5rem; 
+    color: yellow; 
+    font-weight: bold; 
+    font-family: monospace; 
+}
+.rank-elo small { 
+    font-size: 1rem; 
+    color: gray; 
+}
+
+.elo-nextrank-container {
+    flex: 1.5;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nextrank-label, .elo-point {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    color: white;
+    font-family: monospace;
+}
+
+.elo-bar {
+    height: 20px;
+    background-color: #001100;
+    border: 1px solid #005500;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.elo-bar::after {
+    content: ''; 
+    position: absolute; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,255,65,0.05) 10px, rgba(0,255,65,0.05) 20px);
+}
+
+.elo-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #008f11, #00ff41);
+    box-shadow: 0 0 15px #00ff41;
+    transition: width 1s ease-out;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: rgba(0, 15, 0, 0.85);
+    border: 1px solid #004400;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+.stat-card:hover { 
+    transform: translateY(-5px); 
+    border-color: #00ff41; 
+}
+
+.card-label {
+    color: #00ff41;
+    font-size: 1rem;
+    border-bottom: 1px dashed #004400;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.donut-chart {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    margin: 20px auto;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+}
+
+.inner-donut {
+    width: 100px; height: 100px;
+    background-color: #020202;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex; justify-content: center; align-items: center;
+}
+
+.stats-details { 
+    font-size: 0.9rem; 
+    color: #aaa; 
+    margin-top: 15px; 
+    display: flex; 
+    justify-content: center; 
+    gap: 10px; 
+}
+
+.win { 
+    color: #00ff41; 
+    font-weight: bold; 
+}
+.lose { 
+    color: #ff4136; 
+    font-weight: bold; 
+}
+
+.accuracy-rate .value, .avg-time .value {
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+}
+
+.separator {
+    color : white;
+    font-size: 1rem;
+}
+
+.progress-bar-container {
+    height: 10px;
+    background-color: #002200;
+    border: 1px solid #004400;
+    border-radius: 5px;
+    margin: 20px 0;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: #00ff41;
+    box-shadow: 0 0 10px #00ff41;
+}
+
+.avg-time { 
+    margin: 20px 0; 
+}
+.avg-time .label { 
+    display: block; 
+    font-size: 0.8rem; 
+    color: #666; 
+    margin-bottom: 5px; 
+}
+
+.divider { 
+    height: 4px; 
+    background: #004400;
+    width: 100%; 
+}
+
+.time-details p {
+    display: flex; justify-content: space-between;
+    margin: 8px 0;
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+.highlight { 
+    color: #ffff00; 
+    font-weight: bold; 
+}

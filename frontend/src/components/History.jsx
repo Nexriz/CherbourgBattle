@@ -17,14 +17,21 @@ export default function History(){
         } else {
             return "partie-defeat";
         }
-    })
+    });
+
+    const handleClear = () => {
+        const confirm = window.confirm("Voulez vous vraiment supprimer l'historique ?")
+        if(confirm){
+            setHistory([]);
+        }
+    };
 
     return (
         <div className="hist-page">
             <div className="hist-container">
                 <div className="hist-header">
                     <span>Historique des parties : </span>
-                    <button className="clear-button">CLEAR</button>
+                    <button className="clear-button" onClick={handleClear}>CLEAR</button>
                 </div>
 
                 <div className="table-header">
