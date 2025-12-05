@@ -67,6 +67,17 @@
     background-color: transparent;
 }
 
+.button-submit:hover {
+    background-color: #00ff41;
+    color: black;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+    
+}
+
 .error-message {
-    color: red;
+    color: #ff4136;
+    padding: 10px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    font-weight: bold;
 }

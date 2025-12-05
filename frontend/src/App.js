@@ -15,7 +15,7 @@ function App() {
   const [joueurs, setJoueurs] = useState([]);
   const [selectedCell, setSelectedCell] = useState({ x: 0, y: 0 });
   const [shots, setShots] = useState([]); // cases tirées
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState("Michel");
 
   // Connexion WebSocket
   useEffect(() => {
@@ -48,16 +48,31 @@ function App() {
       .catch(console.error);
   }, []);
 
+  const handleLogin = () => {
+
+  };
+
+  const handleLogout = () => {
+    const response = window.confirm("Voulez-vous vraiment vous déconnecter du compte ?");
+    if(response){
+      console.log("Fermeture de la connexion");
+
+      setShots([]);
+      setSelectedCell({x : 0, y: 0});
+      setUser(null);
+
+    }
+  };
 
   if(!user){
-    return <Login />
+    return <Login sendUser={handleLogin} />
   };
 
   return (
     <div className="App">
       <BrowserRouter>
         <div className="app-container">
-          <Header />
+          <Header onLogout={handleLogout}/>
           <Routes>
             <Route path="/" element={<Home />}>
             </Route>

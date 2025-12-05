@@ -55,3 +55,27 @@
 .nav-links a:hover {
     color: #00ff41;
 }
+
+.logout-button {
+    margin-left: 30px;
+    background: transparent;
+    border: 1px solid #ff4136;
+    color: #ff4136;
+    padding: 8px 15px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logout-button:hover {
+    background-color: #00ff41;
+    box-shadow: 0 0 15px #ff4136;
+    text-shadow: 0 0 5px #ff4136;
+}
+
+.icon-log-button {
+    font-size: 1.1rem;
+}
