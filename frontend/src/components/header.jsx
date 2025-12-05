@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import "../CSS/header.css";
 import logo from '../bateau-navale.png'
 
-export default function Header() {
+export default function Header({ onLogout}) {
   return (
     <header className="header-container">
       <div className='marque'>
@@ -18,6 +18,7 @@ export default function Header() {
         <NavLink to="/history" className={({ isActive}) => isActive ? "active" : ""}>Historique</NavLink>
         <NavLink to="/propos" className={({ isActive}) => isActive ? "active" : ""}>À propos</NavLink>
       </nav>
+      <button className="logout-button" onClick={onLogout}><span className="icon-log-button">⏻</span>DÉCONNEXION</button>
     </header>
   );
 }

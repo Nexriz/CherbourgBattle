@@ -116,7 +116,7 @@ export default function Statistic() {
                             <span className="label">MOYENNE</span>
                             <span className="value">{stats.avgTime}</span>
                         </div>
-                        <div className="divider"></div>
+                        <div className="divider-stats"></div>
                         <div className="time-details">
                             <p>PARTIE LA PLUS RAPIDE : <span className="highlight">{stats.fastestWin}</span></p>
                             <p>PARTIE LA PLUS LONGUE : <span className="highlight">{stats.longestGame}</span></p>
