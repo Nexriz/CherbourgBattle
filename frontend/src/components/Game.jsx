@@ -71,7 +71,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
         }
     }, [isPlaying, totalCaseShipAllies, totalCaseShipEnnemy, currentPlayerShots, IAShots]);
 
-    // ---------------------------------------------------------
+    
     // 4. Logique de Jeu (IA)
     useEffect(() => {
         let interval = null;
@@ -82,14 +82,14 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                 const IAx = Math.floor(Math.random() * 10);
                 const IAy = Math.floor(Math.random() * 10);
                 setIAShots(prev => {
-                    // Évite de tirer deux fois au même endroit
+                    // on  evite de tirer deux fois au même endroit
                     if (prev.find(s => s.x === IAx && s.y === IAy)) return prev;
                     
                     const isHit = board[IAy][IAx] !== null;
                     return [...prev, { x: IAx, y: IAy, resultat: isHit ? "touche" : "rate" }];
                 });
 
-                // 2. Si on est en mode "IA vs IA" (Spectateur), l'ordi tire aussi pour nous
+                // 2. Si on est en mode "IA vs IA" (Spectateur), l'ordi tire  pour nous
                 if (mode === "IA") {
                     const x = Math.floor(Math.random() * 10);
                     const y = Math.floor(Math.random() * 10);
@@ -163,7 +163,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
 
                 {(isPlaying || victory || defeat) && (
                     <div className="grid-container">
-                        {/* GRILLE ALLIÉE (Celle que l'IA attaque) */}
+                        {/* GRILLE ALLIÉE  */}
                         <div className="allies-grid">
                             <div className="allies-header">Grille Alliée</div>
                             <Grid  
@@ -175,12 +175,12 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                             />
                         </div>
 
-                        {/* GRILLE ENNEMIE (Celle que j'attaque avec l'Arduino) */}
+                        {/* GRILLE ENNEMIE  */}
                         <div className="ennemy-grid">
                             <div className="ennemy-header">Grille Adverse</div>
                             <Grid 
                                 shots={currentPlayerShots} 
-                                // Si je suis joueur, j'utilise 'cell' (Arduino), sinon rien
+                                // Si je suis joueur, j'utilise 'cell', sinon rien
                                 selectedCell={mode === "Joueur" ? cell : { x: -1, y: -1 }} 
                                 shownShips={victory || defeat} 
                                 board={ennemyBoard} 
@@ -213,7 +213,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                 <div className="divider"></div>
                 <button title="PLAY" className="play-button" onClick={handlePlay}>{isPlaying ? "STOP" : "PLAY"}</button>
 
-                {/* Affichage des coordonnées Arduino */}
+                {/* Affichage des coordonnées Arduino en direct*/}
                 {mode === "Joueur" && (
                     <div className="log-coord">
                         <p>COORDONNÉE ACTUELLE : X={cell.x}, Y={cell.y}</p>

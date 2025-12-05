@@ -17,7 +17,7 @@
 }
 
 .cell.cursor {
-    background-color: rgba(0, 255, 65, 0.4);
+    background-color: rgba(0, 255, 65, 0.4) !important;
     border: 2px solid #fff;
     box-shadow: 0 0 20px #00ff41;
 }
