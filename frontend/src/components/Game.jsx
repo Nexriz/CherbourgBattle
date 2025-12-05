@@ -20,9 +20,9 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
     const [simulateMyShot, setSimulateMyShot] = useState([]);
     const [IAShots, setIAShots] = useState([]);
 
-    // ---------------------------------------------------------
-    // 1. LOGIQUE ARDUINO : Convertir les tirs bruts en touche/raté
-    // ---------------------------------------------------------
+
+    // 1. LOGIQUE Joueur : Convertir les tirs bruts en touche/raté
+
     const arduinoShotsWithResult = useMemo(() => {
         return shots.map(shot => {
             // Sécurité si l'Arduino envoie des coordonnées hors grille
@@ -41,9 +41,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
     // Choix des tirs à afficher (Arduino ou IA)
     const currentPlayerShots = mode === "Joueur" ? arduinoShotsWithResult : simulateMyShot;
 
-    // ---------------------------------------------------------
     // 2. Calcul des points de vie (Total cases bateaux)
-    // ---------------------------------------------------------
     const totalCaseShipAllies = useMemo(() => {
         // On compte toutes les cases non nulles
         return board.flat().filter(c => c !== null).length;
@@ -53,9 +51,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
         return ennemyBoard.flat().filter(c => c !== null).length;
     }, [ennemyBoard]);
 
-    // ---------------------------------------------------------
     // 3. Vérification Victoire / Défaite
-    // ---------------------------------------------------------
     useEffect(() => {
         if (isPlaying) {
             const myHits = currentPlayerShots.filter(shot => shot.resultat === "touche").length;
@@ -77,7 +73,6 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
 
     // ---------------------------------------------------------
     // 4. Logique de Jeu (IA)
-    // ---------------------------------------------------------
     useEffect(() => {
         let interval = null;
         if (isPlaying && !victory && !defeat) {
