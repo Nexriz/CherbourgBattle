@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: battle_backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - /dev/ttyACM0:/dev/ttyACM0   # Map the Arduino device
+      - ./backend:/app
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: battle_frontend
+    ports:
+      - "3000:80"
+
+  db:
+    image: mariadb:11
+    container_name: battle_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: battle
+      MYSQL_USER: hassane
+      MYSQL_PASSWORD: azerty
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+
+volumes:
+  dbdata:
