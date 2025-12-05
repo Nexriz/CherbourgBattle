@@ -27,7 +27,7 @@ function App() {
       try {
         const data = JSON.parse(event.data);
         // Le backend envoie : { x: 0, y: 0, fire: 0 }
-        //console.log("🔥 APP REÇOIT :", data);
+        //console.log(" APP REÇOIT :", data);
 
         // A. On met à jour la position du curseur (Arduino tourne)
         setSelectedCell({ x: data.x, y: data.y });
