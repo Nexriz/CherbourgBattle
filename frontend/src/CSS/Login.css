@@ -1,0 +1,72 @@
+.login-page {
+    background-color: #020202;
+    min-height: calc(100vh - 70px);
+    padding: 40px 20px;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    color: white;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        rgba(0, 255, 65, 0.05) 2px
+    );
+}
+
+.login-container {
+    width : auto;
+    height: auto;
+    max-width: 800px;
+    border: 2px solid #00ff41;
+    background-color: rgba(0, 20, 0, 0.9);
+    box-shadow: 0 0 50px rgba(0, 255, 65, 0.2);
+    padding: 50px;
+    text-align: center;
+}
+
+.login-header {
+    color : #00ff41;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+    font-size: 1.5rem;
+}
+
+
+.login-group {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.label-auth {
+    color: #00ff41;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.input-auth {
+    width: 40%;
+    padding: 10px;
+    outline: none;
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(27, 196, 69, 0.1);
+    color: white;
+    font-family: 'Courier New', monospace;
+    font-size: 1.5rem;
+    background-color: #001100;
+    border: 2px solid green;
+}
+
+.button-submit {
+    width: 30%;
+    border: 2px solid #00ff41;
+    color: #00ff41;
+    cursor: pointer;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 10px;
+    background-color: transparent;
+}
+
+.error-message {
+    color: red;
+}

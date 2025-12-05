@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./components/header";
 import Rule from "./components/Rule";
 import Game from "./components/Game";
@@ -6,6 +6,7 @@ import Home from "./components/Home";
 import About from "./components/About";
 import Statistics from "./components/Statistic";
 import History from "./components/History";
+import Login from "./components/Login";
 import "./CSS/App.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
@@ -14,6 +15,7 @@ function App() {
   const [joueurs, setJoueurs] = useState([]);
   const [selectedCell, setSelectedCell] = useState({ x: 0, y: 0 });
   const [shots, setShots] = useState([]); // cases tirées
+  const [user, setUser] = useState(null);
 
   // Connexion WebSocket
   useEffect(() => {
@@ -45,6 +47,11 @@ function App() {
       .then((data) => setJoueurs(data))
       .catch(console.error);
   }, []);
+
+
+  if(!user){
+    return <Login />
+  };
 
   return (
     <div className="App">
