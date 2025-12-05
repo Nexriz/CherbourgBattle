@@ -1,11 +1,28 @@
 const SerialPort = require('serialport').SerialPort;
 const ReadlineParser = require('@serialport/parser-readline').ReadlineParser;
 
-const port = new SerialPort({
-  path: '/dev/ttyACM0',  // à adapter si différent
-  baudRate: 9600 
-});
+const enable_arduino = false;
+let port;
+let parser;
 
-const parser = port.pipe(new ReadlineParser({ delimiter: '\n' }));
+if(enable_arduino){
+  port = new SerialPort({
+    path: '/dev/ttyACM0',
+    baudRate: 9600 
+  });
+
+  parser = port.pipe(new ReadlineParser({ delimiter: '\n' }));
+
+} else {
+  port = {
+    write: (data) => console.log(`[SIMULATION] Write: ${data}`),
+    on: (event, cb) => {}
+  };
+  
+  parser = {
+    on: (event, cb) => {}
+  };
+}
+
 
 module.exports = { port, parser };
