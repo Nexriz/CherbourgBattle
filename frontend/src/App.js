@@ -6,6 +6,7 @@ import Home from "./components/Home";
 import About from "./components/About";
 import Statistics from "./components/Statistic";
 import History from "./components/History";
+import Login from "./components/Login";
 import "./CSS/App.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
@@ -14,7 +15,7 @@ function App() {
   const [joueurs, setJoueurs] = useState([]);
   const [selectedCell, setSelectedCell] = useState({ x: 0, y: 0 });
   const [shots, setShots] = useState([]); // cases tirées
-  
+  const [user, setUser] = useState("Michel");
 
   // 1. Gestion de la connexion WebSocket
   useEffect(() => {
@@ -65,11 +66,31 @@ function App() {
       .catch(console.error);
   }, []);
 
+  const handleLogin = () => {
+
+  };
+
+  const handleLogout = () => {
+    const response = window.confirm("Voulez-vous vraiment vous déconnecter du compte ?");
+    if(response){
+      console.log("Fermeture de la connexion");
+
+      setShots([]);
+      setSelectedCell({x : 0, y: 0});
+      setUser(null);
+
+    }
+  };
+
+  if(!user){
+    return <Login sendUser={handleLogin} />
+  };
+
   return (
     <div className="App">
       <BrowserRouter>
         <div className="app-container">
-          <Header />
+          <Header onLogout={handleLogout}/>
           <Routes>
             <Route path="/" element={<Home />} />
             
