@@ -2,14 +2,14 @@ const express = require('express');
 const cors = require('cors');
 const WebSocket = require('ws');
 const { pool } = require('./db');
+const { parser } = require('./serial');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ---------------------------
-// API REST minimal
-// ---------------------------
+
+// API REST
 
 // Test DB
 app.get('/api/test', async (req, res) => {
@@ -45,6 +45,8 @@ app.post('/api/joueurs', async (req, res) => {
   }
 });
 
+
+
 // Serveur HTTP + WebSocket
 
 const PORT = 3001;
@@ -52,21 +54,43 @@ const server = app.listen(PORT, () => {
   console.log(`Backend running on port ${PORT}`);
 });
 
-// WebSocket pour envoyer des coordonnées (simule de Arduino mais rien pour l instant)
+// Création du serveur WebSocket
 const wss = new WebSocket.Server({ server });
 
-wss.on('connection', (ws) => {
-  console.log('Client WebSocket connecté');
+// PARTIE 1 : Écoute de l'Arduino via le port série
 
-  // juste un exemple : envoyer des coordonnées aléatoires toutes les 2 sec
-  const interval = setInterval(() => {
-    const x = Math.floor(Math.random() * 10);
-    const y = Math.floor(Math.random() * 10);
-    ws.send(JSON.stringify({ x, y }));
-  }, 2000);
+parser.on('data', (line) => {
+  // Debug dans le terminal Node
+  console.log("Arduino envoie:", line);
+
+  const parts = line.trim().split(",");
+  const x = Number(parts[0]);
+  const y = Number(parts[1]);
+  const fire = Number(parts[2]);
+
+  // Sécurité : si les données sont incomplètes
+  if (parts.length !== 3 || Number.isNaN(x) || Number.isNaN(y) || Number.isNaN(fire)) {
+    console.log("Données invalides ignorées:", line);
+    return;
+  }
+
+  const data = JSON.stringify({ x, y, fire });
+
+  // On envoie le message à tous les clients connectés 
+  wss.clients.forEach((client) => {
+    if (client.readyState === WebSocket.OPEN) {
+      client.send(data);
+    }
+  });
+});
+
+
+// PARTIE 2 : Gestion des connexions Clients 
+
+wss.on('connection', (ws) => {
+  console.log('Nouveau client WebSocket connecté (React)');
 
   ws.on('close', () => {
-    clearInterval(interval);
     console.log('Client déconnecté');
   });
 });

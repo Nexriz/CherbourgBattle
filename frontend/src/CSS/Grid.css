@@ -16,7 +16,7 @@
     align-items: center;
 }
 
-.cell.selected {
+.cell.cursor {
     background-color: rgba(0, 255, 65, 0.4);
     border: 2px solid #fff;
     box-shadow: 0 0 20px #00ff41;
@@ -36,6 +36,7 @@
     background-color: #1a1a1a;
     color: #555;
 }
+
 
 .cross {
   color : white;
