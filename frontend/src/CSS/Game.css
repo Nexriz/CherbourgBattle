@@ -1,0 +1,194 @@
+.game-page{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: calc(100vh - 70px);
+    background-color: #020202;
+    padding: 40px;
+    gap: 40px;
+    font-family: 'Courier New', Courier, monospace;
+    background-image: 
+        linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+.game-zone{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+
+.victory-message{
+    color : #00ff41;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px #00ff41;
+}
+
+.defeat-message{
+    color : red;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px #bd3a12;
+}
+
+.chrono-affichage{
+    background-color: black;
+    border: 2px solid #004400;
+    padding: 10px 30px;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.chrono-label {
+    color: #00ff41;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.chrono-time {
+    color: #00ff41;
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+.grid-container {
+    display: flex;
+    gap : 300px;
+}
+
+.ennemy-header {
+    background-color: #001100;
+    color: #ff4136;
+    border: 1px solid #ff4136;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1rem;
+}
+
+.allies-header {
+    background-color: #001100;
+    color: #099bdf;
+    border: 1px solid #099bdf;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1rem;
+}
+
+.ennemy-grid {
+    border-color: #c4140b;
+    border : 1px solid #c4140b;
+}
+
+.allies-grid {
+    border-color :#099bdf;
+    border : 1px solid #099bdf;
+
+}
+
+.control-zone{
+    border : 2px solid #004400;
+    padding : 30px;
+    border-radius : 10px;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.15);
+    background-color: rgba(31, 34, 31, 0.9);
+    margin-top: 110px;
+}
+
+.control-header {
+    background-color: #00ff41;
+    color: black;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px 0;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.player-select, .ia-level {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    background-color: #001100;
+    border: 1px solid #005500;
+    color: #00ff41;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.player-select:hover:not(:disabled), .ia-level:hover:not(:disabled) {
+    border-color: #00ff41;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+}
+
+.player-select:disabled, .ia-level:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: #333;
+}
+
+.divider {
+    height: 10px;
+}
+
+.play-button {
+    width: 100%;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: transparent;
+    border: 2px solid #00ff41;
+    color: #00ff41;
+    letter-spacing: 2px;
+}
+
+.play-button:hover {
+    background-color: #00ff41;
+    color: black;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+}
+
+.log-coord {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #222;
+    color: #ccc;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.log-coord p {
+    margin: 0;
+}
+
+.control-difficulty {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

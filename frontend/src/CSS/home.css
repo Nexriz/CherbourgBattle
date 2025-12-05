@@ -1,0 +1,83 @@
+.home-container {
+    background-color: #020202;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Courier New', Courier, monospace;
+    position: relative;
+        background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        rgba(0, 255, 65, 0.05) 2px
+    );
+}
+
+.card{
+    background-color: rgba(0, 15, 0, 0.85);
+    border: 1px solid #00ff41;
+    padding: 40px 60px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.15);
+    max-width: 600px;
+    width: 90%;
+}
+
+
+.title {
+    font-size: 2rem;
+    margin: 0;
+    color: white;
+    line-height: 1;
+    text-shadow: 4px 4px 0px #004400;
+    letter-spacing: 5px;
+}
+
+.divider {
+    height: 2px;
+    background: #00ff41;
+    width: 50%;
+    margin: 20px auto;
+    box-shadow: 0 0 10px #00ff41;
+}
+
+.slogan {
+    color: #00ff41;
+    font-size: 1.2rem;
+    text-align: left;
+    margin: 0 auto 40px auto;
+    width: fit-content;
+    line-height: 1.6;
+}
+
+.blink {
+  animation: clignote 1s infinite;
+}
+
+@keyframes clignote {
+  50% { opacity: 0; }
+}
+
+.button-play {
+    display: inline-block;
+    background-color: transparent;
+    color: #00ff41;
+    border: 2px solid #00ff41;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    letter-spacing: 2px;
+}
+
+.button-play:hover {
+  background-color: #00ff41;
+  color: black;
+  box-shadow: 0 0 30px #00ff41;
+  cursor: pointer;
+}

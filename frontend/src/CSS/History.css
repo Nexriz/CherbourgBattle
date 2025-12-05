@@ -1,0 +1,96 @@
+.hist-page{
+    background-color: #020202;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #e0e0e0;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        rgba(0, 255, 65, 0.05) 2px
+    );
+}
+
+.hist-container {
+    width: 100%;
+}
+
+.hist-header{
+    display: flex;
+    justify-content: space-between;
+    color : #00ff41;
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    border: 2px solid #00ff41;
+    padding: 20px;
+}
+
+.clear-button{
+    border: 2px solid #00ff41;
+    color: #00ff41;
+    cursor: pointer;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 10px 30px;
+    background-color: transparent;
+}
+
+.clear-button:hover{
+    background-color: #00ff41;
+    color: black;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr 1fr;
+    border-bottom: 2px dashed #004400;
+    padding: 10px;
+}
+
+.list-hist {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+
+.partie-row {
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr 1fr;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 2px solid #00ff41;
+    color : white;
+}
+
+.partie-row:hover {
+    background-color: rgba(17, 91, 187, 0.1);
+}
+
+.partie-victory {
+    color: rgb(65, 65, 238);
+    border: 1px solid #00ff41;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background-color: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 5px rgba(0, 255, 65, 0.2);
+    font-weight: bold;
+}
+
+.partie-defeat {
+    color: rgba(231, 7, 7, 0.795);
+    border: 1px solid #00ff41;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background-color: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 5px rgba(0, 255, 65, 0.2);
+    font-weight: bold;
+}
+
+.empty-list{
+    padding: 70px;
+    font-size: 1.5rem;
+    color: gray;
+    letter-spacing: 1px;
+    text-align: center;
+}
