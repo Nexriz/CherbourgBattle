@@ -108,7 +108,7 @@ void loop() {
     Serial.print(",");
     Serial.print(y);
     Serial.print(",");
-    Serial.println(tir); 
+    Serial.println(tir);
   }
   
   delay(5); 

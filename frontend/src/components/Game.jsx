@@ -1,105 +1,118 @@
-
 import { useEffect, useState, useMemo } from "react";
 import Grid from "./Grid";
-import "../CSS/Game.css";
+import "../CSS/Game.css"; 
 import { generateBoard } from "../utils";
-
-export default function Game({ shots, cell}) {
-    const [difficulty, setDifficulty ] = useState("Normal");
-    const [isPlaying, setIsPlaying ] = useState(false);
-    const [mode, setMode ] = useState("Joueur");
+export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
+    
+    const [difficulty, setDifficulty] = useState("Normal");
+    const [isPlaying, setIsPlaying] = useState(false);
+    const [mode, setMode] = useState("Joueur"); // Par défaut sur "Joueur" (Arduino)
     const [timer, setTimer] = useState("00:00");
 
     const [victory, setVictory] = useState(false);
     const [defeat, setDefeat] = useState(false);
 
-    const [board, setBoard] =useState(generateBoard());
-    const [ennemyBoard, setEnnemyBoard ] = useState(generateBoard());
+    // Initialisation des plateaux
+    const [board, setBoard] = useState(generateBoard());
+    const [ennemyBoard, setEnnemyBoard] = useState(generateBoard());
 
-    const [simulateMyShot, setSimulateMyShot ] = useState([]);
-    const [IAShots, setIAShots ] = useState([]);
+    // États pour l'IA et la simulation
+    const [simulateMyShot, setSimulateMyShot] = useState([]);
+    const [IAShots, setIAShots] = useState([]);
 
-    
 
-    let totalCaseShipAllies=0;
-    totalCaseShipAllies = useMemo(() => {
-        let total = 0;
-        board.forEach(row => {
-            row.forEach(cell => {
-                if(cell !==null ){
-                    total += 1;
-                }
-            })
-        })
-        return total;
+    // 1. LOGIQUE Joueur : Convertir les tirs bruts en touche/raté
+
+    const arduinoShotsWithResult = useMemo(() => {
+        return shots.map(shot => {
+            // Sécurité si l'Arduino envoie des coordonnées hors grille
+            if (shot.x >= 10 || shot.y >= 10) return { ...shot, resultat: "rate" };
+            
+            // On vérifie sur le plateau ennemi si la case est occupée
+            const isHit = ennemyBoard[shot.y][shot.x] !== null;
+            return { 
+                x: shot.x, 
+                y: shot.y, 
+                resultat: isHit ? "touche" : "rate" 
+            };
+        });
+    }, [shots, ennemyBoard]);
+
+    // Choix des tirs à afficher (Arduino ou IA)
+    const currentPlayerShots = mode === "Joueur" ? arduinoShotsWithResult : simulateMyShot;
+
+    // 2. Calcul des points de vie (Total cases bateaux)
+    const totalCaseShipAllies = useMemo(() => {
+        // On compte toutes les cases non nulles
+        return board.flat().filter(c => c !== null).length;
     }, [board]);
 
-    let totalCaseShipEnnemy=0;
-    totalCaseShipEnnemy = useMemo(() => {
-        let total = 0;
-        ennemyBoard.forEach(row => {
-            row.forEach(cell => {
-                if(cell !==null ){
-                    total += 1;
-                }
-            })
-        })
-        return total;
+    const totalCaseShipEnnemy = useMemo(() => {
+        return ennemyBoard.flat().filter(c => c !== null).length;
     }, [ennemyBoard]);
 
-    //Vérification de victoire ou défaite
+    // 3. Vérification Victoire / Défaite
     useEffect(() => {
-        if(isPlaying){
-            const myHits = simulateMyShot.filter(shot => shot.resultat === "touche").length;
+        if (isPlaying) {
+            const myHits = currentPlayerShots.filter(shot => shot.resultat === "touche").length;
             const IAHits = IAShots.filter(shot => shot.resultat === "touche").length;
 
-            if(myHits >= totalCaseShipEnnemy){
+            if (myHits >= totalCaseShipEnnemy) {
                 setVictory(true);
                 setIsPlaying(false);
-                console.log("Vous avez gagné !");
+                console.log("Victoire !");
             }
 
-            if(IAHits >= totalCaseShipAllies){
+            if (IAHits >= totalCaseShipAllies) {
                 setDefeat(true);
                 setIsPlaying(false);
-                console.log("Vous avez perdu !");
+                console.log("Défaite !");
             }
-
         }
-    }, [isPlaying, totalCaseShipAllies, totalCaseShipEnnemy, simulateMyShot, IAShots]);
+    }, [isPlaying, totalCaseShipAllies, totalCaseShipEnnemy, currentPlayerShots, IAShots]);
 
-    //Simulation de tir automatique
+    
+    // 4. Logique de Jeu (IA)
     useEffect(() => {
         let interval = null;
-        if(isPlaying && mode === "IA" && !victory && !defeat){
+        if (isPlaying && !victory && !defeat) {
             interval = setInterval(() => {
-                const x = Math.floor(Math.random() * 10);
-                const y = Math.floor(Math.random() * 10);
-                setSimulateMyShot(prev => {
-                    if (prev.find(s => s.x === x && s.y === y)) return prev;
-                    const isHit = ennemyBoard[y][x] !== null;
-                    return [...prev, { x: x, y: y, resultat: isHit ? "touche" : "rate" }];
-                });
-
+                
+                // 1. L'IA tire sur NOTRE plateau
                 const IAx = Math.floor(Math.random() * 10);
                 const IAy = Math.floor(Math.random() * 10);
                 setIAShots(prev => {
+                    // on  evite de tirer deux fois au même endroit
                     if (prev.find(s => s.x === IAx && s.y === IAy)) return prev;
+                    
                     const isHit = board[IAy][IAx] !== null;
                     return [...prev, { x: IAx, y: IAy, resultat: isHit ? "touche" : "rate" }];
                 });
-            }, 300);
+
+                // 2. Si on est en mode "IA vs IA" (Spectateur), l'ordi tire  pour nous
+                if (mode === "IA") {
+                    const x = Math.floor(Math.random() * 10);
+                    const y = Math.floor(Math.random() * 10);
+                    setSimulateMyShot(prev => {
+                        if (prev.find(s => s.x === x && s.y === y)) return prev;
+                        const isHit = ennemyBoard[y][x] !== null;
+                        return [...prev, { x: x, y: y, resultat: isHit ? "touche" : "rate" }];
+                    });
+                }
+
+            }, difficulty === "Difficile" ? 500 : 1000);
         }
         return () => clearInterval(interval);
-    }, [isPlaying, mode, ennemyBoard, board, victory, defeat]);
+    }, [isPlaying, mode, difficulty, ennemyBoard, board, victory, defeat]);
 
+    // Chronomètre
     useEffect(() => {
-        if(isPlaying){
+        if (isPlaying) {
             let seconds = 0;
             let minute = 0;
             const interval = setInterval(() => {
                 seconds++;
-                if(seconds === 60){
+                if (seconds === 60) {
                     minute++;
                     seconds = 0;
                 }
@@ -110,25 +123,24 @@ export default function Game({ shots, cell}) {
         }
     }, [isPlaying]);
 
+    // Gestion Bouton Play
     const handlePlay = () => {
-        if(!isPlaying){
+        if (!isPlaying) {
             setIsPlaying(true);
+            // On reset tout pour une nouvelle partie
             setSimulateMyShot([]);
             setIAShots([]);
             setVictory(false);
             setDefeat(false);
             setBoard(generateBoard());
             setEnnemyBoard(generateBoard());
-            console.log("Lancement de la partie");
-
         } else {
             const confirmEnd = window.confirm("Voulez-vous vraiment arrêter la partie ?");
-            if(!confirmEnd) return;
-            console.log("Arrêt de la partie");
+            if (!confirmEnd) return;
             setIsPlaying(false);
             setTimer("00:00");
-        };
-    }
+        }
+    };
     
     return(
         <div className="game-page">
@@ -137,11 +149,11 @@ export default function Game({ shots, cell}) {
                     <span className="chrono-label">Temps :</span>
                     <span className="chrono-time"> {timer}</span>
                 </div>
+                
                 {victory && (
                     <div className="victory-message">
                         <h2>Félicitations ! Vous avez gagné ! 🎉</h2>
                     </div>
-
                 )}
                 {defeat && (
                     <div className="defeat-message">
@@ -149,45 +161,64 @@ export default function Game({ shots, cell}) {
                     </div>
                 )}
 
-                {(isPlaying || victory || defeat) && (
+                {(isPlaying || victory || defeat) && (
                     <div className="grid-container">
+                        {/* GRILLE ALLIÉE  */}
                         <div className="allies-grid">
-                            <div className="allies-header">Grille Alliée
-                            </div>
-                            <Grid  shots={IAShots} selectedCell={{x : -1 , y : -1}} shownShips={true} board={board} className="allies-grid" />
+                            <div className="allies-header">Grille Alliée</div>
+                            <Grid  
+                                shots={IAShots} 
+                                selectedCell={{x : -1 , y : -1}} 
+                                shownShips={true} 
+                                board={board} 
+                                className="allies-grid" 
+                            />
                         </div>
+
+                        {/* GRILLE ENNEMIE  */}
                         <div className="ennemy-grid">
-                            <div className="ennemy-header">Grille Adverse
-                            </div>
-                                <Grid shots = {simulateMyShot} selectedCell={cell} shownShips={victory} board={ennemyBoard} className="ennemy-grid"/>
+                            <div className="ennemy-header">Grille Adverse</div>
+                            <Grid 
+                                shots={currentPlayerShots} 
+                                // Si je suis joueur, j'utilise 'cell', sinon rien
+                                selectedCell={mode === "Joueur" ? cell : { x: -1, y: -1 }} 
+                                shownShips={victory || defeat} 
+                                board={ennemyBoard} 
+                                className="ennemy-grid"
+                            />
                         </div>
                     </div>
-                    )}
+                )}
             </div>
+
             <div className="control-zone">
                 <div className="control-header">Options :</div>
                 <div className="control-game">
                     <select className="player-select" value={mode} onChange={e=> setMode(e.target.value)} disabled={isPlaying}>
-                        <option>Joueur</option>
-                        <option>IA</option>
+                        <option value="Joueur">Joueur</option>
+                        <option value="IA">IA (Démo)</option>
                     </select>
                 </div>
+                
                 {mode === "IA" && (
-                <div className="control-difficulty">
-                    <select className="ia-level" disabled={isPlaying} value={difficulty} onChange={e=> setDifficulty(e.target.value)}>
-                        <option>Facile</option>
-                        <option>Normal</option>
-                        <option>Difficile</option>
-                    </select>
-                </div>
+                    <div className="control-difficulty">
+                        <select className="ia-level" disabled={isPlaying} value={difficulty} onChange={e=> setDifficulty(e.target.value)}>
+                            <option>Facile</option>
+                            <option>Normal</option>
+                            <option>Difficile</option>
+                        </select>
+                    </div>
                 )}
 
                 <div className="divider"></div>
                 <button title="PLAY" className="play-button" onClick={handlePlay}>{isPlaying ? "STOP" : "PLAY"}</button>
 
-                <div className="log-coord">
-                    <p>COORDONNEE ACTUELLE : X={cell.x}, Y={cell.y}</p>
-                </div>
+                {/* Affichage des coordonnées Arduino en direct*/}
+                {mode === "Joueur" && (
+                    <div className="log-coord">
+                        <p>COORDONNÉE ACTUELLE : X={cell.x}, Y={cell.y}</p>
+                    </div>
+                )}
             </div>
         </div>
     );
