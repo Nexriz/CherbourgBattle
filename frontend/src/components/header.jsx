@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import "../CSS/header.css";
-import logo from '../bateau-navale.png'
+import logo from '../../public/bateau-navale.png'
 
 export default function Header({ onLogout}) {
   return (
