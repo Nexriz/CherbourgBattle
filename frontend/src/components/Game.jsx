@@ -90,16 +90,18 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                 });
 
                 if (mode === "IA") {
-                    const x = Math.floor(Math.random() * 10);
-                    const y = Math.floor(Math.random() * 10);
                     setSimulateMyShot(prev => {
-                        if (prev.find(s => s.x === x && s.y === y)) return prev;
-                        const isHit = ennemyBoard[y][x] !== null;
-                        return [...prev, { x: x, y: y, resultat: isHit ? "touche" : "rate" }];
-                    });
-                }
+                        const move = aiMove(prev, board);
 
-            }, difficulty === "Difficile" ? 500 : 1000);
+                        if (!move){
+                            return prev;
+                        }; 
+                        
+                        const isHit = ennemyBoard[move.y][move.x] !== null;
+                        return [...prev, { x: move.x, y: move.y, resultat: isHit ? "touche" : "rate" }];
+                    });
+                } 
+            }, 1000);
         }
         return () => clearInterval(interval);
     }, [isPlaying, mode, difficulty, ennemyBoard, board, victory, defeat]);
@@ -191,7 +193,6 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                     <select className="player-select" value={mode} onChange={e=> setMode(e.target.value)} disabled={isPlaying}>
                         <option value="Joueur">JOUEUR VS Joueur</option>
                         <option value="IA">JOUEUR VS IA</option>
-                        <option value="IA2">IA VS IA</option>
                     </select>
                 </div>
                 
