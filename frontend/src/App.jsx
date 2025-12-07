@@ -1,12 +1,12 @@
 import React, { useEffect, useState, useRef } from "react";
-import Header from "./components/header";
-import Rule from "./components/Rule";
-import Game from "./components/Game";
-import Home from "./components/Home";
-import About from "./components/About";
-import Statistics from "./components/Statistic";
-import History from "./components/History";
-import Login from "./components/Login";
+import Header from "./components/header.jsx";
+import Rule from "./components/Rule.jsx";
+import Game from "./components/Game.jsx";
+import Home from "./components/Home.jsx";
+import About from "./components/About.jsx";
+import Statistics from "./components/Statistic.jsx";
+import History from "./components/History.jsx";
+import Login from "./components/Login.jsx";
 import "./CSS/App.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
@@ -20,8 +20,8 @@ function App() {
   // 1. Gestion de la connexion WebSocket
   useEffect(() => {
     // Connexion
-    ws.current = new WebSocket(process.env.REACT_APP_WS_URL || 'ws://localhost:3001');
-
+    const wsUrl = import.meta.env.VITE_WS_URL || 'ws://localhost:3001';
+    ws.current = new WebSocket(wsUrl);
     ws.current.onopen = () => console.log("WebSocket connecté !");
 
     ws.current.onmessage = (event) => {
