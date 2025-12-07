@@ -54,6 +54,7 @@ const server = app.listen(PORT, () => {
   console.log(`Backend running on port ${PORT}`);
 });
 
+
 // Création du serveur WebSocket
 const wss = new WebSocket.Server({ server });
 
