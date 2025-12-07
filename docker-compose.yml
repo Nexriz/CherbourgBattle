@@ -15,6 +15,9 @@ services:
       - DB_USER=hassane
       - DB_PASSWORD=azerty
       - DB_NAME=battle
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
 
     depends_on:
     - db
@@ -23,7 +26,17 @@ services:
     build: ./frontend
     container_name: battle_frontend
     ports:
-      - "3000:80"
+      - "5173:5173"
+
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+    environment :
+      - CHOKIDAR_USEPOLLING=true
+    
+    command : npm run dev -- --host
+
     depends_on:
       - backend
 
