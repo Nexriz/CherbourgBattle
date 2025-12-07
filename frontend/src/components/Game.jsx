@@ -191,8 +191,8 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                 <div className="control-header">Options :</div>
                 <div className="control-game">
                     <select className="player-select" value={mode} onChange={e=> setMode(e.target.value)} disabled={isPlaying}>
-                        <option value="Joueur">JOUEUR VS Joueur</option>
-                        <option value="IA">JOUEUR VS IA</option>
+                        <option value="Joueur">Joueur VS Joueur</option>
+                        <option value="IA">Joueur VS IA</option>
                     </select>
                 </div>
                 

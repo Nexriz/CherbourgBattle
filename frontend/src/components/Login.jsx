@@ -11,7 +11,7 @@ export default function Login({ sendUser}) {
 
         const name = username.trim();
 
-        if(name.length < 4){
+        if(name.length < 3){
             setError("NOM D'UTILISATEUR TROP COURT(MIN 3 CARACTÈRES)");
             return;
         };
