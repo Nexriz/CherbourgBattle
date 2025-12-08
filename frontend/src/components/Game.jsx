@@ -79,7 +79,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                 
                 setIAShots(prev => {
 
-                    const move = aiMove(prev, board);
+                    const move = aiMove(prev, difficulty);
 
                     if (!move){
                         return prev;
@@ -91,8 +91,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
 
                 if (mode === "IA") {
                     setSimulateMyShot(prev => {
-                        const move = aiMove(prev, board);
-
+                        const move = aiMove(prev, difficulty);
                         if (!move){
                             return prev;
                         }; 
@@ -101,7 +100,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                         return [...prev, { x: move.x, y: move.y, resultat: isHit ? "touche" : "rate" }];
                     });
                 } 
-            }, 1000);
+            }, 2000);
         }
         return () => clearInterval(interval);
     }, [isPlaying, mode, difficulty, ennemyBoard, board, victory, defeat]);
