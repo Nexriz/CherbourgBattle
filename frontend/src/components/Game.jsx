@@ -7,6 +7,7 @@ import { aiMove } from "../utils/ai";
 export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
     
     const [difficulty, setDifficulty] = useState("Normal");
+    const [difficulty2, setDifficulty2] = useState("Normal");
     const [isPlaying, setIsPlaying] = useState(false);
     const [mode, setMode] = useState("Joueur");
     const [timer, setTimer] = useState("00:00");
@@ -79,7 +80,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                 
                 setIAShots(prev => {
 
-                    const move = aiMove(prev, difficulty);
+                    const move = aiMove(prev, board, difficulty);
 
                     if (!move){
                         return prev;
@@ -91,7 +92,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
 
                 if (mode === "IA") {
                     setSimulateMyShot(prev => {
-                        const move = aiMove(prev, difficulty);
+                        const move = aiMove(prev, ennemyBoard, difficulty2);
                         if (!move){
                             return prev;
                         }; 
@@ -100,10 +101,10 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                         return [...prev, { x: move.x, y: move.y, resultat: isHit ? "touche" : "rate" }];
                     });
                 } 
-            }, 2000);
+            }, 10);
         }
         return () => clearInterval(interval);
-    }, [isPlaying, mode, difficulty, ennemyBoard, board, victory, defeat]);
+    }, [isPlaying, mode, difficulty, difficulty2, ennemyBoard, board, victory, defeat]);
 
     // Chronomètre
     useEffect(() => {
@@ -137,7 +138,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
             if (!confirmEnd) return;
             setIsPlaying(false);
             setTimer("00:00");
-        }
+        };
     };
     
     return(
@@ -190,17 +191,28 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                 <div className="control-header">Options :</div>
                 <div className="control-game">
                     <select className="player-select" value={mode} onChange={e=> setMode(e.target.value)} disabled={isPlaying}>
-                        <option value="Joueur">Joueur VS Joueur</option>
-                        <option value="IA">Joueur VS IA</option>
+                        <option value="Joueur">Joueur VS IA</option>
+                        <option value="IA">IA VS IA</option>
                     </select>
                 </div>
                 
-                {mode === "IA" && (
                     <div className="control-difficulty">
                         <select className="ia-level" disabled={isPlaying} value={difficulty} onChange={e=> setDifficulty(e.target.value)}>
                             <option>Facile</option>
                             <option>Normal</option>
                             <option>Difficile</option>
+                            <option>Impossible</option>
+                        </select>
+                    </div>
+
+                {mode === "IA" && (
+                    <div className="control-difficulty">
+                        <h3>VS</h3>
+                        <select className="ia-level" disabled={isPlaying} value={difficulty2} onChange={e=> setDifficulty2(e.target.value)}>
+                            <option>Facile</option>
+                            <option>Normal</option>
+                            <option>Difficile</option>
+                            <option>Impossible</option>
                         </select>
                     </div>
                 )}
