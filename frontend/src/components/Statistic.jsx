@@ -72,8 +72,9 @@ export default function Statistic({ userId }) {
                         </div>;
 
     const gamePlayed = stats.victory + stats.defeat;
-    const winRate = Math.round((stats.victory / gamePlayed) * 100);
-    const accuracy = Math.round((stats.hits / stats.totalShots) * 100);
+    const winRate = gamePlayed > 0 ? Math.round((stats.victory / gamePlayed) * 100) : 0;
+    const accuracy = stats.totalShots > 0 ? Math.round((stats.hits / stats.totalShots) * 100) : 0;
+
 
     const elo = Math.min(9999, 1000 + (stats.victory - stats.defeat) * 15);
 
