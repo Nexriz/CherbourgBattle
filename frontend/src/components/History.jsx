@@ -1,15 +1,55 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import '../CSS/History.css'
 
-export default function History(){
+export default function History({ userId }){
 
-    const [history, setHistory] = useState([
-        { id: 5, date: "03/12/2025 - 14:30", duration: "04:12", shots: 34, accuracy: "85%", result: "VICTOIRE" },
-        { id: 4, date: "03/12/2025 - 10:15", duration: "06:45", shots: 52, accuracy: "62%", result: "DÉFAITE" },
-        { id: 3, date: "02/12/2025 - 18:20", duration: "03:10", shots: 28, accuracy: "92%", result: "VICTOIRE" },
-        { id: 2, date: "02/12/2025 - 16:00", duration: "05:00", shots: 44, accuracy: "51%", result: "DÉFAITE" },
-        { id: 1, date: "01/12/2025 - 09:30", duration: "02:55", shots: 25, accuracy: "96%", result: "VICTOIRE" }, 
-    ]);
+    const [history, setHistory] = useState([]);
+
+    // Fonctions de formatage
+
+    // Transforme 90 secondes en 1:30
+    const formatDuration = (totalSeconds) => {
+        if (!totalSeconds) return "00:00";
+        const m = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+        const s = (totalSeconds % 60).toString().padStart(2, '0');
+        return `${m}:${s}`;
+    };
+
+    // Transforme la date SQL en date française lisible
+    const formatDate = (dateString) => {
+        if (!dateString) return "-";
+        const date = new Date(dateString);
+        return date.toLocaleDateString('fr-FR', {
+            day: '2-digit', month: '2-digit', year: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+        });
+    };
+
+    // 2. recupération de l'historique via API
+    useEffect(() => {
+        // Si pas d'ID bah on ne fait rien
+        if (!userId) return;
+
+        console.log("Chargement historique pour joueur ID:", userId);
+
+        fetch(`http://localhost:3001/api/historique/${userId}`)
+            .then(res => res.json())
+            .then(data => {
+                // On transforme les données de la BD pour qu'elles collent à ton affichag
+                const formattedData = data.map(partie => ({
+                    id: partie.id,
+                    date: formatDate(partie.date_partie),
+                    duration: formatDuration(partie.temps_secondes),
+                    shots: partie.coups_tires,
+                    accuracy: "N/A", // On ne l'a pas encore en BD
+                    result: partie.resultat // victoire ou défaite
+                }));
+                setHistory(formattedData);
+            })
+            .catch(err => console.error("Erreur chargement historique:", err));
+            
+    }, [userId]); // On recharge si l'utilisateur change
+
 
     const handleResult = (partie => {
         if(partie.result === "VICTOIRE"){

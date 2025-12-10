@@ -1,17 +1,75 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import '../CSS/Statistic.css';
 
-export default function Statistic() {
+export default function Statistic({ userId }) {
 
-    const stats = {
-        victory: 500,
-        defeat: 20,
-        avgTime: "05:54",
-        hits: 895,
-        totalShots: 1275,
-        fastestWin: "00:55",
-        longestGame: "10:31"
+    const [stats, setStats] = useState({
+        victory: 0,
+        defeat: 0,
+        avgTime: 0,       
+        hits: 0,          
+        totalShots: 0,
+        fastestWin: 0,    
+        longestGame: 0   
+    });
+
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+
+
+    // Fonction pour convertir les secondes en format "MM:SS"
+    const formatTime = (seconds) => {
+        if (!seconds || isNaN(seconds)) return "00:00";
+        const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+        const s = Math.round(seconds % 60).toString().padStart(2, '0');
+        return `${m}:${s}`;
     };
+
+    // Chargement des données depuis l'API
+    useEffect(() => {
+        // Sécurité : si pas d'utilisateur connecté alors on ne charge rien
+        if (!userId) {
+            console.warn("STATISTIC: Aucun userId fourni !");
+            return;
+        }
+
+        setLoading(true);
+        console.log(`STATISTIC: Chargement des stats pour le joueur ${userId}...`);
+
+        fetch(`http://localhost:3001/api/stats/${userId}`)
+            .then(res => {
+                if (!res.ok) throw new Error(`Erreur HTTP: ${res.status}`);
+                return res.json();
+            })
+            .then(data => {
+                console.log("STATISTIC: Données reçues :", data);
+                // Mise à jour de l'état avec les données du backend
+                setStats({
+                    victory: Number(data.victory) || 0,
+                    defeat: Number(data.defeat) || 0,
+                    avgTime: Number(data.avgTime) || 0,
+                    hits: 0, // On ne reçoit pas encore ce champ du backend
+                    totalShots: Number(data.totalShots) || 0,
+                    fastestWin: Number(data.fastestWin) || 0,
+                    longestGame: Number(data.longestGame) || 0
+                });
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error("STATISTIC: Erreur Fetch :", err);
+                setError(err.message);
+                setLoading(false);
+            });
+
+    }, [userId]);
+
+    // --- Gestion du chargement et erreurs ---
+    if (loading) return <div className="statistic-page">
+                            <div className="stats-container">Chargement des statistiques...</div>
+                        </div>;
+    if (error) return <div className="statistic-page">
+                            <div className="stats-container" style={{color:'red'}}>Erreur : {error}</div>
+                        </div>;
 
     const gamePlayed = stats.victory + stats.defeat;
     const winRate = Math.round((stats.victory / gamePlayed) * 100);
@@ -34,15 +92,19 @@ export default function Statistic() {
     const currentRank = ranks.find(rank => elo >= rank.minElo && elo <= rank.maxElo);
     
     const nextRank = ranks.find(rank => rank.minElo >= elo);
-    const range = currentRank.maxElo - currentRank.minElo;
-    const progress = elo - currentRank.minElo;
-    const progressPercent = Math.min(100, Math.max(0, Math.round((progress / range) * 100)));
-    let nextRankName = "RANG MAX";
-    let nextRankElo = "";
+    // Calcul de la barre de progression vers le prochain rang
+    let progressPercent = 100;
+    let nextRankName = "LÉGENDE";
+    let nextRankElo = "MAX";
+    let minEloRank = currentRank.minElo;
 
     if(nextRank){
         nextRankName = nextRank.name;
         nextRankElo = nextRank.minElo;
+        const range = nextRank.minElo - currentRank.minElo;
+        const progress = elo - currentRank.minElo;
+        // Calcul du pourcentage (borné entre 0 et 100)
+        progressPercent = Math.min(100, Math.max(0, Math.round((progress / range) * 100)));
     }
     
     return (
