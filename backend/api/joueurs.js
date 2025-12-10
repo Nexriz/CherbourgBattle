@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { pool } = require('../db'); // On remonte d'un dossier pour trouver db.js
+const { pool } = require('../db'); 
 
 // Route: POST /api/login
 router.post('/login', async (req, res) => {
