@@ -6,10 +6,18 @@ const { pool } = require('../db');
 router.post('/parties', async (req, res) => {
     const { joueur_id, resultat, coups, temps } = req.body;
     try {
-        await pool.query(
-            "INSERT INTO parties (joueur_id, resultat, coups_tires, temps_secondes) VALUES (?, ?, ?, ?)",
-            [joueur_id, resultat, coups, temps]
-        );
+
+        if (!joueur_id || !resultat || coups == null || temps == null) {
+            return res.status(400).json({ error: "Champs manquants" });
+        }
+        const result = await pool.query(
+        "INSERT INTO parties (joueur_id, resultat, coups_tires, temps_secondes) VALUES (?, ?, ?, ?)",
+         [joueur_id, resultat, coups, temps]
+            )
+
+        console.log("REQ BODY PARTIE:", req.body);
+
+
         res.json({ success: true, message: "Partie sauvegardée !" });
     } catch (err) {
         console.error("Erreur sauvegarde:", err);
@@ -20,12 +28,14 @@ router.post('/parties', async (req, res) => {
 // Route: GET /api/historique/:id
 router.get('/historique/:id', async (req, res) => {
     try {
-        const [rows] = await pool.query(
-            `SELECT id, resultat, coups_tires, temps_secondes, date_partie 
-             FROM parties WHERE joueur_id = ? ORDER BY date_partie DESC LIMIT 50`,
-            [req.params.id]
-        );
+        const userId = req.params.id;
+        console.log(`chargement de l'historique du joueur : ${userId}...`);
+        const sql = `SELECT id, resultat, coups_tires, temps_secondes, date_partie FROM parties WHERE joueur_id = ?`;
+        
+        const rows = await pool.query(sql, userId);
+        console.log(`Historique du joueur ${userId} chargé, ${Array.isArray(rows) ? rows.length : 0} parties trouvées.`);
         res.json(rows);
+        
     } catch (err) {
         console.error(err);
         res.status(500).send("Erreur DB");
@@ -49,7 +59,7 @@ router.get('/stats/:id', async (req, res) => {
                 SUM(coups_tires) as total_tirs
             FROM parties WHERE joueur_id = ?`;
         
-        const rows = await pool.query(sql, [userId]);
+        const rows = await pool.query(sql, userId);
         const data = (rows && rows[0]) ? rows[0] : {};
 
         const stats = {

@@ -127,6 +127,7 @@ function App() {
                 <Game 
                   shots={shots} 
                   cell={selectedCell}
+                  userId={user.id}
                 />
               } 
             />

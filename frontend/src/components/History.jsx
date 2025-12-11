@@ -41,7 +41,6 @@ export default function History({ userId }){
                     date: formatDate(partie.date_partie),
                     duration: formatDuration(partie.temps_secondes),
                     shots: partie.coups_tires,
-                    accuracy: "N/A", // On ne l'a pas encore en BD
                     result: partie.resultat // victoire ou défaite
                 }));
                 setHistory(formattedData);
@@ -79,7 +78,6 @@ export default function History({ userId }){
                     <span>DATE</span>
                     <span>DURÉE</span>
                     <span>SHOTS</span>
-                    <span>ACCURACY</span>
                     <span>RESULT</span>
                 </div>
                 <div className="list-panel">
@@ -91,7 +89,6 @@ export default function History({ userId }){
                                     <span className="partie-date">{partie.date}</span>
                                     <span className="partie-duree">{partie.duration}</span>
                                     <span className="partie-shots">{partie.shots}</span>
-                                    <span className="partie-accuracy">{partie.accuracy}</span>
                                     <span className={handleResult(partie)}>{partie.result}</span>
                                 </div>
                             ))
