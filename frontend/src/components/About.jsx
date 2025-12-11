@@ -36,6 +36,7 @@ export default function About() {
                                 <li>MariaDB</li>
                                 <li>WebSocket</li>
                                 <li>Arduino</li>
+                                <li>Docker</li>
                             </ul>
                         </div>
                     </div>
