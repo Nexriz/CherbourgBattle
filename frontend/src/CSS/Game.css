@@ -190,7 +190,44 @@
     color: white;
 }
 
+.turn-banner {
+    padding: 15px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    background-color: transparent;
+
+}
+
+.turn-green {
+    background-color: rgba(0, 255, 65, 0.1);
+    color: #00ff41;
+    border: 2px solid #00ff41;
+    animation: pulseGreen 2s infinite;
+}
+
+.turn-red {
+    background-color: rgba(255, 65, 54, 0.1);
+    color: #ff4136;
+    border: 2px solid #ff4136;
+    animation: pulseRed 2s infinite;
+}
+
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGreen {
+    0% { opacity: 0.8; }
+    50% { opacity: 1; transform: scale(1.02); }
+    100% { opacity: 0.8; }
+}
+
+@keyframes pulseRed {
+    0% { opacity: 0.8; }
+    50% { opacity: 1; transform: scale(1.02); }
+    100% { opacity: 0.8; }
 }
