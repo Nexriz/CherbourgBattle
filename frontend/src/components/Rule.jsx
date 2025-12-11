@@ -7,13 +7,12 @@ export default function Rule() {
             <div className="rules-container">
                 
                 <div className="header-section">
-                    <h1 className="main-title">PROTOCOLE D'ENGAGEMENT</h1>
-                    <div className="subtitle">DOSSIER CLASSIFIÉ :: #ARD-2025-V1</div>
+                    <h1 className="main-title">RÈGLES</h1>
                 </div>
 
                 <div className="grid-layout">
                     
-                    {/* COLONNE 1 : MATÉRIEL (ARDUINO) */}
+                    {/* MATÉRIEL (ARDUINO) */}
                     <section className="rule-card hardware-card">
                         <h2 className="section-title">
                             <span className="icon">⚙️</span> LOGIQUE MATÉRIELLE
@@ -24,7 +23,7 @@ export default function Rule() {
                             <p>
                                 <strong>Matériel requis :</strong> Carte Arduino, bouton poussoir, 2 encodeurs rotatifs, câblage.
                                 <br/>
-                                Connectez le système selon le schéma technique. Le module effectue un <span className="highlight">calibrage automatique</span> en (0,0) au démarrage.
+                                Connectez le système selon le schéma technique dans le README. Le module effectue un <span className="highlight">calibrage automatique</span> en (0,0) au démarrage.
                             </p>
                         </div>
 
@@ -33,18 +32,18 @@ export default function Rule() {
                             <p>
                                 La visée est contrôlée par les <strong>encodeurs rotatifs</strong>.
                                 <br/>
-                                • Encodeur 1 : Axe Azimut (X)
+                                • Encodeur 1 : Axe (X)
                                 <br/>
-                                • Encodeur 2 : Axe Élévation (Y)
+                                • Encodeur 2 : Axe (Y)
                                 <br/>
-                                Le retour visuel est transmis en <strong>temps réel</strong> sur le radar.
+                                Le retour visuel est transmis en <strong>temps réel</strong> sur l'interface.
                             </p>
                         </div>
 
                         <div className="rule-step">
                             <h3>03. SÉQUENCE DE TIR</h3>
                             <p>
-                                Une pression sur le <strong>bouton poussoir</strong> transmet les coordonnées au serveur de tir. La confirmation est immédiate.
+                                Lors de l'appuie sur le <strong>bouton poussoir</strong>, on transmet les coordonnées au serveur. La confirmation est immédiate.
                             </p>
                         </div>
                     </section>
@@ -52,21 +51,21 @@ export default function Rule() {
                     {/* COLONNE 2 : RÈGLES DU JEU */}
                     <section className="rule-card gameplay-card">
                         <h2 className="section-title">
-                            <span className="icon">⚓</span> RÈGLES D'ENGAGEMENT
+                            <span className="icon">⚓</span> RÈGLES DU JEU
                         </h2>
                         
                         <ul className="tactical-list">
                             <li>
-                                <strong>OBJECTIF :</strong> Couler l'intégralité de la flotte adverse composée de navires de 1 à 5 cases.
+                                <strong>OBJECTIF :</strong> Couler l'intégralité de la flotte adverse composée de navires de 2 à 5 cases.
                             </li>
                             <li>
-                                <strong>GRILLE :</strong> Zone de combat de 10x10 secteurs.
+                                <strong>GRILLE :</strong> Grille de 10x10.
                             </li>
                             <li>
-                                <strong>TOUCHÉ 💥 :</strong> Lorsqu'un tir atteint une structure ennemie, une explosion est signalée sur le radar.
+                                <strong>TOUCHÉ 💥 :</strong> Lorsqu'un tir atteint une structure ennemie, une explosion est affichée sur l'interface.
                             </li>
                             <li>
-                                <strong>COULÉ ☠️ :</strong> Lorsque toutes les cases d'un navire sont touchées, l'unité est détruite.
+                                <strong>COULÉ ☠️ :</strong> Lorsque toutes les cases d'un navire sont touchées, le navire est détruit.
                             </li>
                             <li>
                                 <strong>VICTOIRE 🏆 :</strong> Annihilation totale de la flotte ennemie.
@@ -74,7 +73,7 @@ export default function Rule() {
                         </ul>
                         
                         <div className="alert-box">
-                            ⚠ STRATÉGIE REQUISE : Analysez les tirs manqués pour trianguler la position ennemie.
+                            ⚠ STRATÉGIE REQUISE : Analysez les tirs manqués pour trouver la position des bateaux ennemies.
                         </div>
                     </section>
                 </div>

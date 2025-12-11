@@ -187,6 +187,7 @@
 
 .control-difficulty {
     animation: fadeIn 0.5s ease-out;
+    color: white;
 }
 
 @keyframes fadeIn {

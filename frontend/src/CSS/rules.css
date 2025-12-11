@@ -32,12 +32,6 @@
     margin-bottom: 5px;
 }
 
-.subtitle {
-    color: #008f11;
-    letter-spacing: 3px;
-    font-size: 0.9rem;
-}
-
 .grid-layout {
     display: grid;
     grid-template-columns: 1fr 1fr; 
