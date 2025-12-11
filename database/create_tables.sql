@@ -1,8 +1,0 @@
-CREATE TABLE IF NOT EXISTS joueurs (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    pseudo VARCHAR(255) NOT NULL,
-    score INT DEFAULT 0,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-INSERT INTO joueurs (pseudo, score) VALUES ('Capitaine Test', 100);

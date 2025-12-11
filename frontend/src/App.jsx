@@ -8,14 +8,15 @@ import Statistics from "./components/Statistic.jsx";
 import History from "./components/History.jsx";
 import Login from "./components/Login.jsx";
 import "./CSS/App.css";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import {  BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 
 function App() {
   const ws = useRef(null);
   const [joueurs, setJoueurs] = useState([]);
   const [selectedCell, setSelectedCell] = useState({ x: 0, y: 0 });
   const [shots, setShots] = useState([]); // cases tirées
-  const [user, setUser] = useState("Michel");
+  const [user, setUser] = useState(null); // utilisateur courant
+  
 
   // 1. Gestion de la connexion WebSocket
   useEffect(() => {
@@ -66,8 +67,33 @@ function App() {
       .catch(console.error);
   }, []);
 
-  const handleLogin = () => {
+  const handleLogin = async (pseudo) => {
+    try {
+      console.log("Tentative de connexion pour :", pseudo);
 
+      const response = await fetch("http://localhost:3001/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pseudo }),
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.text();
+        throw new Error(`Erreur serveur (${response.status}): ${errorData}`);
+      }
+
+      const userData = await response.json();
+      
+      if (userData && userData.id) {
+        setUser(userData);
+        console.log("Login réussi :", userData);
+      } else {
+        throw new Error("Données utilisateur invalides reçues");
+      }
+    } catch (err) {
+      console.error("Erreur connexion:", err);
+      alert("Erreur : " + err.message); 
+    }
   };
 
   const handleLogout = () => {
@@ -90,25 +116,31 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <div className="app-container">
-          <Header onLogout={handleLogout}/>
+          <Header onLogout={handleLogout} pseudo={user.pseudo}/>
+          
           <Routes>
             <Route path="/" element={<Home />} />
             
-            {/* on passe les données au jeu */}
             <Route 
               path="/play" 
               element={
                 <Game 
-                  shots={shots}          // Liste des tirs
-                  cell={selectedCell} // Position actuelle
+                  shots={shots} 
+                  cell={selectedCell}
+                  userId={user.id}
                 />
               } 
             />
             
             <Route path="/regles" element={<Rule />} />
             <Route path="/propos" element={<About />} />
-            <Route path="/history" element={<History />} />
-            <Route path="/statistique" element={<Statistics />} />
+            
+            {/* On passe l'ID pour récupérer les stats */}
+            <Route path="/history" element={<History userId={user.id}/>} />
+            <Route path="/statistique" element={<Statistics userId={user.id}/>} />
+            
+            {/* Redirection si page inconnue */}
+            <Route path="*" element={<Navigate to="/" />} />
           </Routes>
         </div>
       </BrowserRouter>
