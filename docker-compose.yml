@@ -1,3 +1,4 @@
+version: "3.9"
 
 services:
   backend:
@@ -8,41 +9,38 @@ services:
       - "3001:3001"
     devices:
       - "/dev/ttyACM0:/dev/ttyACM0"
-    privileged: true 
+    privileged: true                  
     environment:
-      - SERIAL_PORT=/dev/ttyACM0
-      - DB_HOST=db
-      - DB_USER=hassane
-      - DB_PASSWORD=azerty
-      - DB_NAME=battle
+      SERIAL_PORT: "/dev/ttyACM0"
+      DB_HOST: db
+      DB_USER: hassane
+      DB_PASSWORD: azerty
+      DB_NAME: battle
     volumes:
       - ./backend:/app
       - /app/node_modules
-
     depends_on:
-    - db
+      - db
 
   frontend:
     build: ./frontend
     container_name: battle_frontend
+    restart: unless-stopped
     ports:
       - "5173:5173"
-
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
     volumes:
       - ./frontend:/app
       - /app/node_modules
-
-    environment :
-      - CHOKIDAR_USEPOLLING=true
-    
-    command : npm run dev -- --host
-
+    command: npm run dev -- --host
     depends_on:
       - backend
 
   db:
     image: mariadb:11
     container_name: battle_db
+    restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: battle
@@ -52,6 +50,7 @@ services:
       - "3307:3306"
     volumes:
       - dbdata:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
 
 volumes:
   dbdata:

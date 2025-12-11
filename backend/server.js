@@ -1,83 +1,56 @@
+const WebSocket = require('ws');
 const express = require('express');
 const cors = require('cors');
-const WebSocket = require('ws');
-const { pool } = require('./db');
+
 const { parser } = require('./serial');
+
+// 1. import des modules
+
+const joueursRoutes = require('./api/joueurs');
+const partiesRoutes = require('./api/parties');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
+// 2. montage des routes
+// Tout ce qui est dans joueurs.js et parties.js sera accessible via /api/...
+app.use('/api', joueursRoutes);
 
-// API REST
-
-// Test DB
-app.get('/api/test', async (req, res) => {
-  try {
-    const rows = await pool.query("SELECT 1 AS test");
-    res.json(rows);
-  } catch (err) {
-    console.error(err);
-    res.status(500).send("Erreur DB");
-  }
-});
-
-// Récupérer tous les joueurs
-app.get('/api/joueurs', async (req, res) => {
-  try {
-    const rows = await pool.query("SELECT * FROM joueurs");
-    res.json(rows);
-  } catch (err) {
-    console.error(err);
-    res.status(500).send("Erreur DB");
-  }
-});
-
-// Ajouter un joueur
-app.post('/api/joueurs', async (req, res) => {
-  const { pseudo } = req.body;
-  try {
-    const result = await pool.query("INSERT INTO joueurs (pseudo) VALUES (?)", [pseudo]);
-    res.json({ id: result.insertId, pseudo });
-  } catch (err) {
-    console.error(err);
-    res.status(500).send("Erreur DB");
-  }
-});
+app.use('/api', partiesRoutes);
 
 
-
-// Serveur HTTP + WebSocket
-
+// 3. lancement du serveur HTTP
 const PORT = 3001;
 const server = app.listen(PORT, () => {
-  console.log(`Backend running on port ${PORT}`);
+  console.log(` Backend running on port ${PORT}`);
 });
 
-
-// Création du serveur WebSocket
+// 4. creation du serveur WebSocket
 const wss = new WebSocket.Server({ server });
 
-// PARTIE 1 : Écoute de l'Arduino via le port série
+// 5. gestion des données Arduino via WebSocket
 
+// Écoute des données venant de l'USB (Arduino)
 parser.on('data', (line) => {
-  // Debug dans le terminal Node
+  // Affiche dans la console pour debug
   console.log("Arduino envoie:", line);
 
+  // Découpage des données "x,y,tir"
   const parts = line.trim().split(",");
   const x = Number(parts[0]);
   const y = Number(parts[1]);
   const fire = Number(parts[2]);
 
-  // Sécurité : si les données sont incomplètes
+  // Si les données sont incomplètes, on ignore
   if (parts.length !== 3 || Number.isNaN(x) || Number.isNaN(y) || Number.isNaN(fire)) {
-    console.log("Données invalides ignorées:", line);
     return;
   }
 
+  // Création du paquet JSON
   const data = JSON.stringify({ x, y, fire });
 
-  // On envoie le message à tous les clients connectés 
+  // Diffusion à tous les clients React connectés
   wss.clients.forEach((client) => {
     if (client.readyState === WebSocket.OPEN) {
       client.send(data);
@@ -85,11 +58,9 @@ parser.on('data', (line) => {
   });
 });
 
-
-// PARTIE 2 : Gestion des connexions Clients 
-
+// Gestion des connexions clients
 wss.on('connection', (ws) => {
-  console.log('Nouveau client WebSocket connecté (React)');
+  console.log('Client React connecté au WebSocket');
 
   ws.on('close', () => {
     console.log('Client déconnecté');
