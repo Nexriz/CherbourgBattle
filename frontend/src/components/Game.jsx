@@ -4,12 +4,14 @@ import "../CSS/Game.css";
 import { generateBoard } from "../utils/boat";
 import { aiMove } from "../utils/ai";
 
-export default function Game({ shots = [], cell = { x: 0, y: 0 }, userId }) {
+export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
     
     const [difficulty, setDifficulty] = useState("Normal");
+    const [difficulty2, setDifficulty2] = useState("Normal");
     const [isPlaying, setIsPlaying] = useState(false);
     const [mode, setMode] = useState("Joueur");
     const [timer, setTimer] = useState("00:00");
+    const [turn, setTurn] = useState("P1");
 
     const [victory, setVictory] = useState(false);
     const [defeat, setDefeat] = useState(false);
@@ -21,35 +23,6 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 }, userId }) {
     // États pour l'IA et la simulation
     const [simulateMyShot, setSimulateMyShot] = useState([]);
     const [IAShots, setIAShots] = useState([]);
-
-    const saveGame = async (result) => {
-
-        // On convertit le timer "MM:SS" en secondes
-        const [m, s] = timer.split(":").map(Number);
-        const totalSeconds = m * 60 + s;
-
-        const payload = {
-            joueur_id: userId,     
-            resultat: result, 
-            coups: currentPlayerShots.length,
-            temps: totalSeconds
-        };
-
-        console.log("ENVOI SAVE GAME:", payload);
-
-        try {
-            const res = await fetch("http://localhost:3001/api/parties", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
-            });
-
-            const data = await res.json();
-            console.log("SAUVEGARDE OK:", data);
-        } catch (err) {
-            console.error("ERREUR SAUVEGARDE:", err);
-        }
-    };
 
 
     // 1. LOGIQUE Joueur : Convertir les tirs bruts en touche/raté
@@ -88,54 +61,69 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 }, userId }) {
             if (myHits >= totalCaseShipEnnemy) {
                 setVictory(true);
                 setIsPlaying(false);
-                saveGame("VICTOIRE");
                 console.log("Victoire !");
             }
 
             if (IAHits >= totalCaseShipAllies) {
                 setDefeat(true);
                 setIsPlaying(false);
-                saveGame("DEFAITE");
                 console.log("Défaite !");
             }
         }
     }, [isPlaying, totalCaseShipAllies, totalCaseShipEnnemy, currentPlayerShots, IAShots]);
 
-    
-    // 4. Logique de Jeu (IA)
+
+    // Tour du Joueur (Simulation ou tour réel)
     useEffect(() => {
-        let interval = null;
-        if (isPlaying && !victory && !defeat) {
-            interval = setInterval(() => {
-                
-                setIAShots(prev => {
+        if(!isPlaying || victory || defeat){
+            return;
+        };
 
-                    const move = aiMove(prev, board);
-
+        if(mode === "Joueur" && turn === "P1"){
+            console.log(1);
+        };
+        if(mode === "IA" && turn === "P1"){
+            const timer = setTimeout(() => {
+                setSimulateMyShot(prev => {
+                    const move = aiMove(prev, ennemyBoard, difficulty2);
+                    
                     if (!move){
+                        setTurn("P2");
                         return prev;
                     }; 
-                    
-                    const isHit = board[move.y][move.x] !== null;
+                            
+                    const isHit = ennemyBoard[move.y][move.x] !== null;
                     return [...prev, { x: move.x, y: move.y, resultat: isHit ? "touche" : "rate" }];
                 });
+                setTurn("P2");
+            }, 2000);
+            return () => clearTimeout(timer);
+        };
+    }, [ennemyBoard, difficulty2, mode, isPlaying, victory, defeat, turn]);
 
-                if (mode === "IA") {
-                    setSimulateMyShot(prev => {
-                        const move = aiMove(prev, board);
+    // Tour de l'IA
+    useEffect(() => {
+        if(!isPlaying || victory || defeat){
+            return;
+        };
+        if(turn === "P2"){
+            const timer = setTimeout(() => {
+                setIAShots(prev => {
+                const move = aiMove(prev, board, difficulty);
 
-                        if (!move){
-                            return prev;
-                        }; 
-                        
-                        const isHit = ennemyBoard[move.y][move.x] !== null;
-                        return [...prev, { x: move.x, y: move.y, resultat: isHit ? "touche" : "rate" }];
-                    });
-                } 
-            }, 1000);
-        }
-        return () => clearInterval(interval);
-    }, [isPlaying, mode, difficulty, ennemyBoard, board, victory, defeat]);
+                if (!move){
+                    setTurn("P1");
+                    return prev;
+                }; 
+                    
+                const isHit = board[move.y][move.x] !== null;
+                return [...prev, { x: move.x, y: move.y, resultat: isHit ? "touche" : "rate" }];
+            });
+            setTurn("P1");
+            }, 2000);
+            return () => clearTimeout(timer);
+        };
+    }, [isPlaying, turn, difficulty, board, victory, defeat]);
 
     // Chronomètre
     useEffect(() => {
@@ -163,15 +151,20 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 }, userId }) {
             setVictory(false);
             setDefeat(false);
             setBoard(generateBoard());
+            setTurn("P1");
             setEnnemyBoard(generateBoard());
         } else {
             const confirmEnd = window.confirm("Voulez-vous vraiment arrêter la partie ?");
             if (!confirmEnd) return;
             setIsPlaying(false);
             setTimer("00:00");
-        }
+        };
     };
-    
+    let lastIAshots = 0;
+    if(simulateMyShot.length > 0){
+        lastIAshots = simulateMyShot.at(-1);
+    };
+
     return(
         <div className="game-page">
             <div className="game-zone">
@@ -180,6 +173,12 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 }, userId }) {
                     <span className="chrono-time"> {timer}</span>
                 </div>
                 
+                <div className={`turn-banner ${turn === "PLAYER" ? "turn-green" : "turn-red"}`}>
+                    {isPlaying && !victory && !defeat ? (
+                        turn === "P1" ? "À VOTRE TOUR" : "TOUR DE L'ADVERSAIRE"
+                    ) : "EN ATTENTE DU LANCEMENT DE LA PARTIE"}
+                </div>
+
                 {victory && (
                     <div className="victory-message">
                         <h2>Félicitations ! Vous avez gagné ! 🎉</h2>
@@ -222,27 +221,40 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 }, userId }) {
                 <div className="control-header">Options :</div>
                 <div className="control-game">
                     <select className="player-select" value={mode} onChange={e=> setMode(e.target.value)} disabled={isPlaying}>
-                        <option value="Joueur">Joueur VS Joueur</option>
-                        <option value="IA">Joueur VS IA</option>
+                        <option value="Joueur">Joueur VS IA</option>
+                        <option value="IA">IA VS IA</option>
                     </select>
                 </div>
                 
-                {mode === "IA" && (
                     <div className="control-difficulty">
                         <select className="ia-level" disabled={isPlaying} value={difficulty} onChange={e=> setDifficulty(e.target.value)}>
                             <option>Facile</option>
                             <option>Normal</option>
                             <option>Difficile</option>
+                            <option>Impossible</option>
+                        </select>
+                    </div>
+
+                {mode === "IA" && (
+                    <div className="control-difficulty">
+                        <h3>VS</h3>
+                        <select className="ia-level" disabled={isPlaying} value={difficulty2} onChange={e=> setDifficulty2(e.target.value)}>
+                            <option>Facile</option>
+                            <option>Normal</option>
+                            <option>Difficile</option>
+                            <option>Impossible</option>
                         </select>
                     </div>
                 )}
 
                 <div className="divider"></div>
                 <button title="PLAY" className="play-button" onClick={handlePlay}>{isPlaying ? "STOP" : "PLAY"}</button>
-
-                <div className="log-coord">
-                    <p>COORDONNÉE ACTUELLE : X={cell.x}, Y={cell.y}</p>
-                </div>
+                {isPlaying && (
+                    <div className="log-coord">
+                        <p>COORDONNÉE ACTUELLE : X={mode ==="IA" ? lastIAshots.x : cell.x}, Y={mode === "IA" ? lastIAshots.y : cell.y}</p>
+                        <p>TOUR : {turn === "P1" ? "JOUEUR" : "IA"}</p>
+                    </div>
+                )};
             </div>
         </div>
     );
