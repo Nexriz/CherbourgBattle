@@ -35,7 +35,7 @@ export default function History({ userId }){
         fetch(`http://localhost:3001/api/historique/${userId}`)
             .then(res => res.json())
             .then(data => {
-                // On transforme les données de la BD pour qu'elles collent à ton affichag
+                // On transforme les données de la BD pour qu'elles collent au format d'affichage
                 const formattedData = data.map(partie => ({
                     id: partie.id,
                     date: formatDate(partie.date_partie),

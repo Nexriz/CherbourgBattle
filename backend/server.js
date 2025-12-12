@@ -14,7 +14,7 @@ app.use(cors());
 app.use(express.json());
 
 // 2. montage des routes
-// Tout ce qui est dans joueurs.js et parties.js sera accessible via /api/...
+// Tout ce qui est dans joueurs.js et parties.js sont accessibles via /api/...
 app.use('/api', joueursRoutes);
 
 app.use('/api', partiesRoutes);
