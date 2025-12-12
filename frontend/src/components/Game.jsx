@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import Grid from "./Grid";
 import "../CSS/Game.css"; 
 import { generateBoard } from "../utils/boat";
@@ -24,9 +24,10 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
     const [simulateMyShot, setSimulateMyShot] = useState([]);
     const [IAShots, setIAShots] = useState([]);
 
+    const prevShotsLength = useRef(0);
+    const [ArduinoShot, setArduinoShot] = useState([]);
 
-    // 1. LOGIQUE Joueur : Convertir les tirs bruts en touche/raté
-
+    //  Conversion des tirs bruts en touche/raté
     const arduinoShotsWithResult = useMemo(() => {
         return shots.map(shot => {
             if (shot.x >= 10 || shot.y >= 10) return { ...shot, resultat: "rate" };
@@ -80,7 +81,11 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
         };
 
         if(mode === "Joueur" && turn === "P1"){
-            console.log(1);
+            if (shots.length > prevShotsLength.length) {
+
+                prevShotsLength.current = shots.length;
+                setTurn("P2");
+            }
         };
         if(mode === "IA" && turn === "P1"){
             const timer = setTimeout(() => {
@@ -151,6 +156,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
             setVictory(false);
             setDefeat(false);
             setBoard(generateBoard());
+            prevShotsLength.length = 0;
             setTurn("P1");
             setEnnemyBoard(generateBoard());
         } else {
