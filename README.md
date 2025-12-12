@@ -9,7 +9,7 @@ Cherbourg Battle est un projet universtaire concu pour la matière d'IoT-Docker.
 Pour jouer à **Cherbourg Battle**, du matériel arduino vous sera demandé, munissez vous de : 
 - 1 Bouton Poussoir
 - 2 Encodeurs Rotatif (KY-040)
-- 1 Câble USB
+- 1 Câble USB A-B
 - 1 Carte Arduino Uno
 - 1 Résistance
 - 12 Fils électrique
