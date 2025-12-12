@@ -72,8 +72,6 @@ Visuel d'une partie :
 ## 📄 Licence
 
 Ce projet est sous licence MIT.
-Ce projet est distribué sous la licence publique générale GNU v3.0. 
-Toute modification ou distribution doit rester open-source sous cette même licence.
 
 Voir le fichier [LICENSE](LICENSE) pour plus de détails.
 
