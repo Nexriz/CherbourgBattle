@@ -56,22 +56,27 @@ Ouvez le fichier **potentio_move.ino** dans le dossier ``./arduino/potentio_move
 
 Le jeu se jouera à l'aide des 2 encodeurs afin de se déplacer sur la grille dans l'axe X et Y, le bouton poussoir permettra de tirer sur la case actuelle. Toute les règles de la bataille navale sont expliquée sur la page des Règles.
 
-## Installation Arduino
+## ⚡ Installation Arduino
 
 Voici le schéma arduino nécessaire pour jouer à Cherbourg battle :
 ![Figure 1 : Schéma Arduino]("public/arduino.png")
 
 
-## Visuel de Jeu
+## 📷Visuel de Jeu
 
 Visuel d'une partie :
 
 ![Figure 1 : Visualisation]("public/exemple_visuel.png")
 
 
-## License
-For open source projects, say how it is licensed.
+## 📄 Licence
 
-## Status du projet
+Ce projet est sous licence MIT.
+Ce projet est distribué sous la licence publique générale GNU v3.0. 
+Toute modification ou distribution doit rester open-source sous cette même licence.
+
+Voir le fichier [LICENSE](LICENSE) pour plus de détails.
+
+## 📈 Status du projet
 
 Le projet à compléter sa phase V1. Dans la phase V2, nous essayerons de faire en sorte d'ajouter l'option de jouer Joueur VS Joueur.
