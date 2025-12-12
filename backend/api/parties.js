@@ -35,6 +35,19 @@ router.get('/historique/:id', async (req, res) => {
     }
 });
 
+// Route: POST /api/historique/id
+router.delete('/historique/:id', async (req, res) => {
+    const userId = req.params.id;
+    try {
+        const sql = `DELETE FROM parties WHERE joueur_id = ?`;
+        await pool.query(sql, userId);
+        
+        res.json({ success: true, message: "Historique supprimé !" });
+    } catch (err) {
+        res.status(500).json({ error: "Erreur DB" });
+    }
+});
+
 // Route: GET /api/stats/:id
 router.get('/stats/:id', async (req, res) => {
     try {
@@ -52,17 +65,17 @@ router.get('/stats/:id', async (req, res) => {
                 SUM(coups_reussis) as total_hits
             FROM parties WHERE joueur_id = ?`;
         
-        const [rows] = await pool.query(sql, [userId]);
-        const data = rows[0];
+        const rows = await pool.query(sql, userId);
+        const data = (rows && rows[0]) ? rows[0] : {};
 
         const stats = {
-            victory: Number(data.victoires) || 0,
-            defeat: Number(data.defaites) || 0,
-            avgTime: Math.round(Number(data.moy_temps)) || 0,
-            totalShots: Number(data.total_tirs) || 0,
-            hits: Number(data.total_hits) || 0,
-            fastestWin: Number(data.meilleur_temps) || 0,
-            longestGame: Number(data.pire_temps) || 0
+            victory: Number(data.victoires),
+            defeat: Number(data.defaites),
+            avgTime: Math.round(Number(data.moy_temps)) ,
+            totalShots: Number(data.total_tirs),
+            hits: Number(data.total_hits),
+            fastestWin: Number(data.meilleur_temps),
+            longestGame: Number(data.pire_temps) 
         };
         res.json(stats);
     } catch (err) {

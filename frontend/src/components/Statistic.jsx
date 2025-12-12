@@ -37,9 +37,11 @@ export default function Statistic({ userId }) {
         console.log(`STATISTIC: Chargement des stats pour le joueur ${userId}...`);
 
         fetch(`http://localhost:3001/api/stats/${userId}`)
+            .then(res => res.json())
             .then(data => {
                 console.log("STATISTIC: Données reçues :", data);
                 // Mise à jour de l'état avec les données du backend
+
                 setStats({
                     victory: Number(data.victory) || 0,
                     defeat: Number(data.defeat) || 0,
@@ -160,7 +162,7 @@ export default function Statistic({ userId }) {
                         </div>
                         <div className="stats-details">
                             <span>{stats.hits} IMPACTS</span>
-                            <span>{hitspercent} %</span>
+                            <span>/</span>
                             <span>{stats.totalShots} TIRS</span>
                         </div>
                     </div>
