@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import Grid from "./Grid";
 import "../CSS/Game.css"; 
 import { generateBoard } from "../utils/boat";
@@ -56,27 +56,15 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
     };
 
 
+    const prevShotsLength = useRef(0);
+    const [ArduinoShot, setArduinoShot] = useState([]);
 
-    // 1. LOGIQUE Joueur : Convertir les tirs bruts en touche/raté
+    const [nbShotIA, setNbShotIA] = useState(0);
+    const [nbShotJoueur, setNbShotJoueur] = useState(0);
 
-    const arduinoShotsWithResult = useMemo(() => {
-        return shots.map(shot => {
-            if (shot.x >= 10 || shot.y >= 10) return { ...shot, resultat: "rate" };
-            
-            const isHit = ennemyBoard[shot.y][shot.x] !== null;
-            if(isHit!== null){
-                setIsShotFired(prev => prev + 1);
-            }
-            return { 
-                x: shot.x, 
-                y: shot.y, 
-                resultat: isHit ? "touche" : "rate" 
-            };
-        });
-    }, [shots, ennemyBoard]);
 
     // Choix des tirs à afficher (Arduino ou IA)
-    const currentPlayerShots = mode === "Joueur" ? arduinoShotsWithResult : simulateMyShot;
+    const currentPlayerShots = mode === "Joueur" ? ArduinoShot : simulateMyShot;
 
     // 2. Calcul des points de vie (Total cases bateaux)
     const totalCaseShipAllies = useMemo(() => {
@@ -109,16 +97,31 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
         }
     }, [isPlaying, totalCaseShipAllies, totalCaseShipEnnemy, currentPlayerShots, IAShots, isShotFired]);
 
-
     // Tour du Joueur (Simulation ou tour réel)
     useEffect(() => {
-        if(!isPlaying || victory || defeat){
-            return;
+        if(!isPlaying || victory || defeat) return;
+
+        if(mode === "Joueur") {
+                if (shots.length > prevShotsLength.current) {
+                    const newShot = shots[shots.length - 1];
+                    
+                    prevShotsLength.current = shots.length; 
+
+                    if (turn === "P1" && nbShotJoueur === nbShotIA) {
+                        
+                        let result = ennemyBoard[newShot.y][newShot.x] !== null ? "touche" : "rate";
+
+                        setArduinoShot(prev => [...prev, { 
+                            x: newShot.x, 
+                            y: newShot.y, 
+                            resultat: result 
+                        }]);
+                        setTurn("P2");
+                        setNbShotJoueur(prev => prev+1);
+                    };
+            };
         };
 
-        if(mode === "Joueur" && turn === "P1"){
-            console.log(1);
-        };
         if(mode === "IA" && turn === "P1"){
             const timer = setTimeout(() => {
                 setSimulateMyShot(prev => {
@@ -136,7 +139,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
             }, 2000);
             return () => clearTimeout(timer);
         };
-    }, [ennemyBoard, difficulty2, mode, isPlaying, victory, defeat, turn]);
+    }, [ennemyBoard, difficulty2, mode, isPlaying, victory, defeat, turn, shots]);
 
     // Tour de l'IA
     useEffect(() => {
@@ -157,6 +160,7 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
                 return [...prev, { x: move.x, y: move.y, resultat: isHit ? "touche" : "rate" }];
             });
             setTurn("P1");
+            setNbShotIA(prev => prev+1);
             }, 2000);
             return () => clearTimeout(timer);
         };
@@ -188,15 +192,25 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
             setVictory(false);
             setDefeat(false);
             setBoard(generateBoard());
+            prevShotsLength.current = shots.length;
             setTurn("P1");
             setEnnemyBoard(generateBoard());
+            setArduinoShot([]);
+            setNbShotIA(0);
+            setNbShotJoueur(0);
         } else {
             const confirmEnd = window.confirm("Voulez-vous vraiment arrêter la partie ?");
             if (!confirmEnd) return;
             setIsPlaying(false);
             setTimer("00:00");
+
+            setArduinoShot([]);
+            setIAShots([]);
+            setNbShotIA(0);
+            setNbShotJoueur(0);
         };
     };
+
     let lastIAshots = 0;
     if(simulateMyShot.length > 0){
         lastIAshots = simulateMyShot.at(-1);
