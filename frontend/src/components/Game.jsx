@@ -23,6 +23,38 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
     // États pour l'IA et la simulation
     const [simulateMyShot, setSimulateMyShot] = useState([]);
     const [IAShots, setIAShots] = useState([]);
+    const [isShotFired, setIsShotFired] = useState(0);
+
+    const saveGame = async (result) => {
+
+        // On convertit le timer "MM:SS" en secondes
+        const [m, s] = timer.split(":").map(Number);
+        const totalSeconds = m * 60 + s;
+
+        const payload = {
+            joueur_id: userId,     
+            resultat: result, 
+            coups: currentPlayerShots.length,
+            isShot: isShotFired,
+            temps: totalSeconds
+        };
+
+        console.log("ENVOI SAVE GAME:", payload);
+
+        try {
+            const res = await fetch("http://localhost:3001/api/parties", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await res.json();
+            console.log("SAUVEGARDE OK:", data);
+        } catch (err) {
+            console.error("ERREUR SAUVEGARDE:", err);
+        }
+    };
+
 
     const prevShotsLength = useRef(0);
     const [ArduinoShot, setArduinoShot] = useState([]);
@@ -52,16 +84,18 @@ export default function Game({ shots = [], cell = { x: 0, y: 0 } }) {
             if (myHits >= totalCaseShipEnnemy) {
                 setVictory(true);
                 setIsPlaying(false);
+                saveGame("VICTOIRE");
                 console.log("Victoire !");
             }
 
             if (IAHits >= totalCaseShipAllies) {
                 setDefeat(true);
                 setIsPlaying(false);
+                saveGame("DEFAITE");
                 console.log("Défaite !");
             }
         }
-    }, [isPlaying, totalCaseShipAllies, totalCaseShipEnnemy, currentPlayerShots, IAShots]);
+    }, [isPlaying, totalCaseShipAllies, totalCaseShipEnnemy, currentPlayerShots, IAShots, isShotFired]);
 
     // Tour du Joueur (Simulation ou tour réel)
     useEffect(() => {

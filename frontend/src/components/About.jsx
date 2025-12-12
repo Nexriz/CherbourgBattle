@@ -9,12 +9,12 @@ export default function About() {
                         <div className="profil-header">
                             <h2 className="profil-title">Profil :</h2>
                             <p className="profil-text">
-                                <strong>CherbourgBattle</strong> est un projet pour l'université du Havre, réalisé dans le cadre du Master 2 IWOCS pour la matière "Docker IoT" en 2025. L'encadrant pour ce projet était :
-                                <ul>
-                                    <li>Thomas SERVUC</li>
-                                </ul>
-                                Le but de ce projet est de créer un jeu de <strong>bataille navale</strong> utilisant une interface utilisateur graphique tout en intégrant du code Arduino pour la logique de déplacement et de tir. 
-                            </p>
+                                Le but de ce projet est de créer un jeu de <strong>bataille navale</strong> utilisant une interface utilisateur graphique tout en intégrant du code Arduino pour la logique de déplacement et de tir. </p>
+                            <p className="profil-text"><strong>CherbourgBattle</strong> est un projet pour l'université du Havre, réalisé dans le cadre du Master 2 IWOCS pour la matière "Docker IoT" en 2025. L'encadrant pour ce projet était :</p>
+                            <ul className="profil-text">
+                                <li>Thomas SERVUC</li>
+                            </ul> 
+                            
                         </div>
                     </div>
                     <div className="team-card">

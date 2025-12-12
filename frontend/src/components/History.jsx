@@ -35,7 +35,7 @@ export default function History({ userId }){
         fetch(`http://localhost:3001/api/historique/${userId}`)
             .then(res => res.json())
             .then(data => {
-                // On transforme les données de la BD pour qu'elles collent à ton affichag
+                // On transforme les données de la BD pour qu'elles collent au format d'affichage
                 const formattedData = data.map(partie => ({
                     id: partie.id,
                     date: formatDate(partie.date_partie),
@@ -58,10 +58,28 @@ export default function History({ userId }){
         }
     });
 
-    const handleClear = () => {
-        const confirm = window.confirm("Voulez vous vraiment supprimer l'historique ?")
-        if(confirm){
-            setHistory([]);
+    const handleClear = async () => {
+        if (!userId) return;
+
+        const confirm = window.confirm("Voulez-vous vraiment supprimer TOUT votre historique en base de données ? Cette action est dangereuse et irréversible !");
+        
+        if (confirm) {
+            try {
+                // Appel API vers la route DELETE du backend
+                const res = await fetch(`http://localhost:3001/api/historique/${userId}`, {
+                    method: "DELETE",
+                });
+
+                if (res.ok) {
+                    // Si le serveur confirme, on vide l'affichage
+                    setHistory([]);
+                } else {
+                    alert("Erreur lors de la suppression côté serveur.");
+                }
+            } catch (err) {
+                console.error("Erreur réseau lors de la suppression:", err);
+                alert("Impossible de contacter le serveur.");
+            }
         }
     };
 
