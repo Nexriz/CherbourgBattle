@@ -29,7 +29,7 @@ Après avoir cloner, vous aurez besoin de Docker afin de créer les conteneurs n
 
 - [Linux Documentation Installation Docker](https://docs.docker.com/engine/install/)
 
-- [Mac Documentation Installation Docker](https://docs.docker.com/desktop/setup/install/mac-install//)
+- [Mac Documentation Installation Docker](https://docs.docker.com/desktop/setup/install/mac-install/)
 
 Une fois l'installation de Docker faite sur votre machine. Ouvrez dans votre IDE le projet et tapez dans le terminal :
 ```
@@ -50,11 +50,11 @@ Le serveur se lancera sur localhost et le port **5173** :
 Pour jouer il vous sera demander d'installer l'IDE d'arduino trouvable :
 - [Arduino IDE installation](https://www.arduino.cc/en/software/)
 
-Ouvez le fichier **potentio_move.ino** dans le dossier ./arduino/potentio_move/ et uploader le code dans votre carte Arduino.
+Ouvez le fichier **potentio_move.ino** dans le dossier ``./arduino/potentio_move/`` et uploader le code dans votre carte Arduino.
 
 # Comment Jouer ?
 
-Le jeu se jouera à l'aide des 2 encodeurs afin de se déplacer sur la grille, le bouton poussoir permettra de tirer sur la case actuelle. Toute les règles de la bataille navale sont expliquée sur la page des Règles.
+Le jeu se jouera à l'aide des 2 encodeurs afin de se déplacer sur la grille dans l'axe X et Y, le bouton poussoir permettra de tirer sur la case actuelle. Toute les règles de la bataille navale sont expliquée sur la page des Règles.
 
 ## Installation Arduino
 
@@ -62,9 +62,6 @@ Le jeu se jouera à l'aide des 2 encodeurs afin de se déplacer sur la grille, l
 
 
 ## Visuel de Jeu
-
-
-
 
 
 ## License
