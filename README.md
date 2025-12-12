@@ -66,7 +66,7 @@ Voici le schéma arduino nécessaire pour jouer à Cherbourg battle :
 
 Visuel d'une partie :
 
-![Figure 1 : Visualisation :]("./public/exemple_visuel.png")
+![Figure 1 : Visualisation :](./public/exemple_visuel.png)
 
 
 ## 📄 Licence
