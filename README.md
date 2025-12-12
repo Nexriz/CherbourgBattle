@@ -59,14 +59,14 @@ Le jeu se jouera à l'aide des 2 encodeurs afin de se déplacer sur la grille da
 ## ⚡ Installation Arduino
 
 Voici le schéma arduino nécessaire pour jouer à Cherbourg battle :
-![Figure 1 : Schéma Arduino]("public/arduino.png")
+![Figure 1 : Schéma Arduino](./public/arduino.png)
 
 
 ## 📷Visuel de Jeu
 
 Visuel d'une partie :
 
-![Figure 1 : Visualisation]("public/exemple_visuel.png")
+![Figure 1 : Visualisation :]("./public/exemple_visuel.png")
 
 
 ## 📄 Licence
